@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data (large files)
+data/uploads/
+data/jobs/
+*.mp4
+*.avi
+*.mov
+
+# Keep golden-room committed (small files only)
+# data/golden-room/
+
+# Database
+data/spacecraft.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Build
+apps/web/dist/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
