@@ -1,0 +1,29 @@
+[
+  {
+    "id": "wardrobe-1",
+    "name": "Wardrobe",
+    "type": "wardrobe",
+    "width_m": 1.2,
+    "depth_m": 0.6,
+    "height_m": 2.1,
+    "rotations": [0, 90]
+  },
+  {
+    "id": "bed-1",
+    "name": "Bed",
+    "type": "bed",
+    "width_m": 2.0,
+    "depth_m": 1.6,
+    "height_m": 0.5,
+    "rotations": [0, 90]
+  },
+  {
+    "id": "desk-1",
+    "name": "Desk",
+    "type": "desk",
+    "width_m": 1.2,
+    "depth_m": 0.6,
+    "height_m": 0.75,
+    "rotations": [0, 90]
+  }
+]

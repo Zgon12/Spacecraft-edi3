@@ -1,0 +1,55 @@
+# SpaceCraft Golden Room Materials
+newmtl WallPlaster
+Kd 0.92 0.94 0.96
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+
+newmtl HardwoodFloor
+Kd 0.72 0.53 0.38
+Ka 0.2 0.15 0.1
+Ks 0.3 0.25 0.2
+Ns 30.0
+
+newmtl WoodOak
+Kd 0.58 0.42 0.28
+Ka 0.15 0.12 0.08
+Ks 0.2 0.18 0.15
+Ns 20.0
+
+newmtl WoodDark
+Kd 0.24 0.18 0.14
+Ka 0.1 0.08 0.06
+Ks 0.2 0.2 0.2
+Ns 25.0
+
+newmtl FabricBlue
+Kd 0.22 0.36 0.58
+Ka 0.1 0.15 0.25
+Ks 0.05 0.05 0.05
+Ns 5.0
+
+newmtl FabricWhite
+Kd 0.95 0.95 0.95
+Ka 0.2 0.2 0.2
+Ks 0.05 0.05 0.05
+Ns 5.0
+
+newmtl MetalBlack
+Kd 0.12 0.12 0.14
+Ka 0.05 0.05 0.05
+Ks 0.8 0.8 0.8
+Ns 80.0
+
+newmtl GlassWindow
+Kd 0.6 0.8 0.95
+Ka 0.2 0.3 0.4
+Ks 0.9 0.9 0.9
+Ns 100.0
+d 0.45
+
+newmtl GlowingScreen
+Kd 0.1 0.85 0.95
+Ka 0.8 0.95 1.0
+Ks 0.5 0.5 0.5
+Ns 10.0

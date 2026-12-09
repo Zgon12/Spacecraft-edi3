@@ -1,0 +1,7414 @@
+{
+  "protocol": {
+    "budget": 150,
+    "seeds": [
+      7,
+      19,
+      42,
+      71,
+      103
+    ],
+    "clearance_m": 0.6,
+    "profile": "student",
+    "system": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.9"
+  },
+  "fixtures": [
+    {
+      "name": "Hostel",
+      "room": {
+        "length_m": 3,
+        "width_m": 3,
+        "doors": [
+          {
+            "id": "d1",
+            "wall": "south",
+            "center": [
+              0.85,
+              0
+            ],
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "id": "w1",
+            "wall": "north",
+            "center": [
+              1.5,
+              3
+            ],
+            "width": 1.2
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "width_m": 1.9,
+          "depth_m": 0.9,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "width_m": 1.0,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "width_m": 0.85,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Compact",
+      "room": {
+        "length_m": 4,
+        "width_m": 3,
+        "doors": [
+          {
+            "id": "d1",
+            "wall": "south",
+            "center": [
+              0.85,
+              0
+            ],
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "id": "w1",
+            "wall": "north",
+            "center": [
+              2.0,
+              3
+            ],
+            "width": 1.2
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "width_m": 2.0,
+          "depth_m": 1.4,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "width_m": 1.0,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "width_m": 0.85,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "width_m": 0.65,
+          "depth_m": 0.45,
+          "rotations": [
+            0,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "room": {
+        "length_m": 4,
+        "width_m": 4,
+        "doors": [
+          {
+            "id": "d1",
+            "wall": "south",
+            "center": [
+              0.85,
+              0
+            ],
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "id": "w1",
+            "wall": "north",
+            "center": [
+              2.0,
+              4
+            ],
+            "width": 1.2
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "width_m": 1.9,
+          "depth_m": 0.9,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "width_m": 1.0,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "width_m": 0.85,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "width_m": 0.45,
+          "depth_m": 0.45,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "width_m": 0.7,
+          "depth_m": 0.35,
+          "rotations": [
+            0,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shared",
+      "room": {
+        "length_m": 5,
+        "width_m": 4,
+        "doors": [
+          {
+            "id": "d1",
+            "wall": "south",
+            "center": [
+              0.85,
+              0
+            ],
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "id": "w1",
+            "wall": "north",
+            "center": [
+              2.5,
+              4
+            ],
+            "width": 1.2
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "width_m": 1.9,
+          "depth_m": 0.9,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "width_m": 1.9,
+          "depth_m": 0.9,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "width_m": 1.0,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "width_m": 1.0,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "width_m": 0.85,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "width_m": 0.65,
+          "depth_m": 0.45,
+          "rotations": [
+            0,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Large",
+      "room": {
+        "length_m": 6,
+        "width_m": 5,
+        "doors": [
+          {
+            "id": "d1",
+            "wall": "south",
+            "center": [
+              0.85,
+              0
+            ],
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "id": "w1",
+            "wall": "north",
+            "center": [
+              3.0,
+              5
+            ],
+            "width": 1.2
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "width_m": 2.0,
+          "depth_m": 1.4,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "width_m": 1.0,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "width_m": 0.85,
+          "depth_m": 0.55,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "width_m": 0.65,
+          "depth_m": 0.45,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "width_m": 0.7,
+          "depth_m": 0.35,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "width_m": 0.45,
+          "depth_m": 0.45,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "width_m": 1.45,
+          "depth_m": 0.7,
+          "rotations": [
+            0,
+            90
+          ]
+        },
+        {
+          "id": "7",
+          "name": "Side table",
+          "type": "table",
+          "width_m": 0.5,
+          "depth_m": 0.45,
+          "rotations": [
+            0,
+            90
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "room": "Hostel",
+      "algorithm": "baseline",
+      "seed": 7,
+      "budget": 150,
+      "success": false,
+      "accessibility_pct": null,
+      "usable_area_m2": null,
+      "ergonomics_pct": null,
+      "distance_m": null,
+      "independent_score": null,
+      "runtime_ms": 183.85140000009415,
+      "evaluated": 150,
+      "valid_evaluations": 0,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [],
+      "placements": []
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "multi_grid",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 66.66666666666667,
+      "usable_area_m2": 1.9300000000000015,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 2.4,
+      "independent_score": 65.38333333333334,
+      "runtime_ms": 236.73830000007,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          27.650000000000002
+        ],
+        [
+          2,
+          41.18333333333334
+        ],
+        [
+          3,
+          50.66666666666667
+        ],
+        [
+          7,
+          57.53333333333334
+        ],
+        [
+          9,
+          57.533333333333346
+        ],
+        [
+          23,
+          57.66666666666667
+        ],
+        [
+          69,
+          63.53333333333334
+        ],
+        [
+          123,
+          65.25
+        ],
+        [
+          126,
+          65.38333333333334
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 13,
+          "row": 10,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 1.3,
+          "y_m": 1.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 23,
+          "row": 15,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 2.3,
+          "y_m": 1.5
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 17,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 1.7,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "genetic",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 1.5500000000000012,
+      "ergonomics_pct": 100.0,
+      "distance_m": 1.7833333333333334,
+      "independent_score": 82.41666666666667,
+      "runtime_ms": 257.81719999940833,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 185,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          38.31666666666667
+        ],
+        [
+          3,
+          48.7
+        ],
+        [
+          5,
+          49.416666666666664
+        ],
+        [
+          7,
+          52.650000000000006
+        ],
+        [
+          21,
+          60.150000000000006
+        ],
+        [
+          22,
+          61.43333333333334
+        ],
+        [
+          33,
+          62.83333333333334
+        ],
+        [
+          45,
+          63.91666666666667
+        ],
+        [
+          72,
+          64.91666666666667
+        ],
+        [
+          80,
+          73.21666666666667
+        ],
+        [
+          121,
+          82.41666666666667
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 0.8,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 2.45,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 2.45,
+          "y_m": 1.8,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "baseline",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 33.333333333333336,
+      "usable_area_m2": 2.7699999999999942,
+      "ergonomics_pct": 0.0,
+      "distance_m": 4.45,
+      "independent_score": 42.48333333333332,
+      "runtime_ms": 124.73229999977775,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          83.3
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 20,
+          "row": 9,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 2.0,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 23,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.3
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 11,
+          "row": 23,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.1,
+          "y_m": 2.3
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "multi_grid",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 1.8700000000000014,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 2.1166666666666667,
+      "independent_score": 74.15,
+      "runtime_ms": 253.75230000008742,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          42.48333333333332
+        ],
+        [
+          2,
+          49.05
+        ],
+        [
+          4,
+          57.76666666666668
+        ],
+        [
+          5,
+          57.88333333333334
+        ],
+        [
+          10,
+          63.16666666666667
+        ],
+        [
+          24,
+          73.86666666666667
+        ],
+        [
+          34,
+          74.15
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 20,
+          "row": 9,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 2.0,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 14,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.4
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 16,
+          "row": 1,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.6,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "genetic",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 2.06,
+      "ergonomics_pct": 100.0,
+      "distance_m": 1.2833333333333334,
+      "independent_score": 84.86666666666667,
+      "runtime_ms": 222.08339999997406,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 177,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          48.76666666666667
+        ],
+        [
+          5,
+          63.26666666666667
+        ],
+        [
+          9,
+          64.01666666666668
+        ],
+        [
+          21,
+          70.2
+        ],
+        [
+          35,
+          70.3
+        ],
+        [
+          48,
+          77.91666666666667
+        ],
+        [
+          112,
+          84.86666666666667
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.0,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 1.8,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 0.8,
+          "y_m": 2.0,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "baseline",
+      "seed": 42,
+      "budget": 150,
+      "success": false,
+      "accessibility_pct": null,
+      "usable_area_m2": null,
+      "ergonomics_pct": null,
+      "distance_m": null,
+      "independent_score": null,
+      "runtime_ms": 171.70940000050905,
+      "evaluated": 150,
+      "valid_evaluations": 0,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [],
+      "placements": []
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "multi_grid",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 66.66666666666667,
+      "usable_area_m2": 0.9300000000000006,
+      "ergonomics_pct": 100.0,
+      "distance_m": 2.5,
+      "independent_score": 69.98333333333333,
+      "runtime_ms": 188.10620000022027,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          47.41666666666667
+        ],
+        [
+          2,
+          69.85000000000001
+        ],
+        [
+          14,
+          69.91666666666667
+        ],
+        [
+          28,
+          69.98333333333333
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 8,
+          "row": 10,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 0.8,
+          "y_m": 1.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 19,
+          "row": 14,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.9,
+          "y_m": 1.4
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 17,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 1.7,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "genetic",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 2.2600000000000007,
+      "ergonomics_pct": 100.0,
+      "distance_m": 1.8166666666666667,
+      "independent_score": 81.93333333333334,
+      "runtime_ms": 200.88070000019798,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 181,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          47.81666666666668
+        ],
+        [
+          4,
+          47.88333333333334
+        ],
+        [
+          10,
+          47.983333333333334
+        ],
+        [
+          11,
+          48.41666666666667
+        ],
+        [
+          17,
+          59.716666666666676
+        ],
+        [
+          29,
+          61.16666666666667
+        ],
+        [
+          46,
+          63.68333333333334
+        ],
+        [
+          59,
+          81.93333333333334
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.0,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 0.0,
+          "y_m": 1.6,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 2.0,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "baseline",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 33.333333333333336,
+      "usable_area_m2": 1.6200000000000012,
+      "ergonomics_pct": 33.333333333333336,
+      "distance_m": 4.05,
+      "independent_score": 48.83333333333334,
+      "runtime_ms": 73.95079999969312,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          75.8
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 15,
+          "row": 1,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 1.5,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 19,
+          "row": 23,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.9,
+          "y_m": 2.3
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 3,
+          "row": 23,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.3,
+          "y_m": 2.3
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "multi_grid",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 66.66666666666667,
+      "usable_area_m2": 1.9800000000000015,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 2.766666666666667,
+      "independent_score": 65.33333333333334,
+      "runtime_ms": 240.4661999999007,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          48.83333333333334
+        ],
+        [
+          2,
+          49.00000000000001
+        ],
+        [
+          5,
+          57.650000000000006
+        ],
+        [
+          17,
+          65.33333333333334
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 15,
+          "row": 1,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 1.5,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 19,
+          "row": 23,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.9,
+          "y_m": 2.3
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 12,
+          "row": 21,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 1.2,
+          "y_m": 2.1
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "genetic",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 1.8400000000000014,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 2.0500000000000003,
+      "independent_score": 74.83333333333334,
+      "runtime_ms": 276.1308999997709,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 185,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          48.7
+        ],
+        [
+          3,
+          49.91666666666667
+        ],
+        [
+          4,
+          54.150000000000006
+        ],
+        [
+          18,
+          56.96666666666667
+        ],
+        [
+          21,
+          58.26666666666668
+        ],
+        [
+          42,
+          60.95
+        ],
+        [
+          73,
+          62.216666666666654
+        ],
+        [
+          92,
+          65.81666666666666
+        ],
+        [
+          105,
+          68.56666666666668
+        ],
+        [
+          130,
+          74.83333333333334
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.1,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 1.8,
+          "y_m": 2.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 0.8,
+          "y_m": 0.8,
+          "rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "baseline",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 0.0,
+      "usable_area_m2": 1.490000000000001,
+      "ergonomics_pct": 0.0,
+      "distance_m": 6.0,
+      "independent_score": 27.483333333333334,
+      "runtime_ms": 102.82200000074226,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          77.5
+        ],
+        [
+          120,
+          78.9
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 4,
+          "row": 10,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 0.4,
+          "y_m": 1.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 13,
+          "row": 23,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.3,
+          "y_m": 2.3
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 21,
+          "row": 12,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 2.1,
+          "y_m": 1.2
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "multi_grid",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 66.66666666666667,
+      "usable_area_m2": 1.6100000000000012,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 2.9333333333333336,
+      "independent_score": 63.983333333333334,
+      "runtime_ms": 221.4246000003186,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          28.483333333333338
+        ],
+        [
+          2,
+          42.93333333333334
+        ],
+        [
+          5,
+          43.150000000000006
+        ],
+        [
+          6,
+          43.41666666666667
+        ],
+        [
+          9,
+          44.10000000000001
+        ],
+        [
+          21,
+          44.233333333333334
+        ],
+        [
+          62,
+          48.91666666666667
+        ],
+        [
+          64,
+          49.983333333333334
+        ],
+        [
+          93,
+          62.66666666666667
+        ],
+        [
+          97,
+          63.51666666666667
+        ],
+        [
+          98,
+          63.616666666666674
+        ],
+        [
+          110,
+          63.983333333333334
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 4,
+          "row": 10,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 0.4,
+          "y_m": 1.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 22,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 2.2,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 23,
+          "row": 13,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 2.3,
+          "y_m": 1.3
+        }
+      ]
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "genetic",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 1.8600000000000014,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 1.2833333333333334,
+      "independent_score": 77.80000000000001,
+      "runtime_ms": 330.0550000003568,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 183,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          39.61666666666667
+        ],
+        [
+          2,
+          40.650000000000006
+        ],
+        [
+          6,
+          46.7
+        ],
+        [
+          9,
+          66.7
+        ],
+        [
+          31,
+          69.71666666666667
+        ],
+        [
+          113,
+          72.5
+        ],
+        [
+          114,
+          77.71666666666667
+        ],
+        [
+          125,
+          77.80000000000001
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 1.8,
+          "y_m": 1.1,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 1.4,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 1.0,
+          "y_m": 2.15,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "baseline",
+      "seed": 7,
+      "budget": 150,
+      "success": false,
+      "accessibility_pct": null,
+      "usable_area_m2": null,
+      "ergonomics_pct": null,
+      "distance_m": null,
+      "independent_score": null,
+      "runtime_ms": 299.38490000040474,
+      "evaluated": 150,
+      "valid_evaluations": 0,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [],
+      "placements": []
+    },
+    {
+      "room": "Compact",
+      "algorithm": "multi_grid",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 0.7500000000000004,
+      "ergonomics_pct": 75.0,
+      "distance_m": 3.775,
+      "independent_score": 59.961309523809526,
+      "runtime_ms": 338.10600000015256,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          37.849404761904765
+        ],
+        [
+          4,
+          41.77440476190476
+        ],
+        [
+          5,
+          42.42440476190477
+        ],
+        [
+          6,
+          54.8327380952381
+        ],
+        [
+          11,
+          54.87321428571428
+        ],
+        [
+          112,
+          59.73154761904762
+        ],
+        [
+          118,
+          59.75178571428572
+        ],
+        [
+          131,
+          59.87321428571428
+        ],
+        [
+          140,
+          59.961309523809526
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 15,
+          "row": 9,
+          "w_cells": 14,
+          "d_cells": 20,
+          "rotation_deg": 90,
+          "x_m": 1.5,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 13,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.3
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 31,
+          "row": 16,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 3.1,
+          "y_m": 1.6
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 16,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 1.6,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "genetic",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 1.370000000000001,
+      "ergonomics_pct": 75.0,
+      "distance_m": 2.0,
+      "independent_score": 76.23630952380952,
+      "runtime_ms": 263.719200000196,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 169,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          47.183928571428574
+        ],
+        [
+          11,
+          47.53154761904762
+        ],
+        [
+          16,
+          53.60357142857143
+        ],
+        [
+          43,
+          53.70059523809525
+        ],
+        [
+          60,
+          55.17559523809524
+        ],
+        [
+          61,
+          59.823214285714286
+        ],
+        [
+          98,
+          71.93928571428572
+        ],
+        [
+          114,
+          76.23630952380952
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.4,
+          "y_m": 0.8,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 1.4,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 1.4,
+          "y_m": 1.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 0.0,
+          "y_m": 1.6,
+          "rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "baseline",
+      "seed": 19,
+      "budget": 150,
+      "success": false,
+      "accessibility_pct": null,
+      "usable_area_m2": null,
+      "ergonomics_pct": null,
+      "distance_m": null,
+      "independent_score": null,
+      "runtime_ms": 234.91439999997965,
+      "evaluated": 150,
+      "valid_evaluations": 0,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [],
+      "placements": []
+    },
+    {
+      "room": "Compact",
+      "algorithm": "multi_grid",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 1.7200000000000013,
+      "ergonomics_pct": 75.0,
+      "distance_m": 4.074999999999999,
+      "independent_score": 60.030952380952385,
+      "runtime_ms": 232.05379999944853,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          36.2375
+        ],
+        [
+          24,
+          48.87440476190476
+        ],
+        [
+          60,
+          60.030952380952385
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 19,
+          "row": 4,
+          "w_cells": 20,
+          "d_cells": 14,
+          "rotation_deg": 0,
+          "x_m": 1.9,
+          "y_m": 0.4
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 9,
+          "row": 19,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 0.9,
+          "y_m": 1.9
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 33,
+          "row": 19,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 1.9
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 14,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 1.4,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "genetic",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 75.0,
+      "usable_area_m2": 3.009999999999991,
+      "ergonomics_pct": 75.0,
+      "distance_m": 3.0125,
+      "independent_score": 68.38154761904761,
+      "runtime_ms": 422.0159999995303,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 172,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          44.35059523809523
+        ],
+        [
+          6,
+          61.591666666666654
+        ],
+        [
+          49,
+          65.20059523809525
+        ],
+        [
+          130,
+          68.38154761904761
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 1.6,
+          "y_m": 1.6,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 3.45,
+          "y_m": 0.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 1.0,
+          "y_m": 2.15,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 1.6,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "baseline",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 25.0,
+      "usable_area_m2": 0.48000000000000026,
+      "ergonomics_pct": 50.0,
+      "distance_m": 5.3875,
+      "independent_score": 43.67142857142857,
+      "runtime_ms": 103.87600000012753,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          65.0
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 2,
+          "row": 9,
+          "w_cells": 14,
+          "d_cells": 20,
+          "rotation_deg": 90,
+          "x_m": 0.2,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 29,
+          "row": 10,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 2.9,
+          "y_m": 1.0
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 31,
+          "row": 17,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 3.1,
+          "y_m": 1.7
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 19,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 1.9,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "multi_grid",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 2.740000000000007,
+      "ergonomics_pct": 50.0,
+      "distance_m": 4.949999999999999,
+      "independent_score": 52.32976190476191,
+      "runtime_ms": 236.49900000054913,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          43.67142857142857
+        ],
+        [
+          2,
+          51.783333333333346
+        ],
+        [
+          100,
+          52.32976190476191
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 2,
+          "row": 9,
+          "w_cells": 14,
+          "d_cells": 20,
+          "rotation_deg": 90,
+          "x_m": 0.2,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 29,
+          "row": 10,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 2.9,
+          "y_m": 1.0
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 32,
+          "row": 21,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 3.2,
+          "y_m": 2.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 35,
+          "row": 2,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 3.5,
+          "y_m": 0.2
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "genetic",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 2.030000000000002,
+      "ergonomics_pct": 50.0,
+      "distance_m": 2.1999999999999997,
+      "independent_score": 69.7279761904762,
+      "runtime_ms": 341.9260000000577,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 172,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          53.11071428571429
+        ],
+        [
+          2,
+          54.44583333333334
+        ],
+        [
+          15,
+          55.36011904761905
+        ],
+        [
+          30,
+          62.57380952380952
+        ],
+        [
+          31,
+          64.59107142857144
+        ],
+        [
+          46,
+          68.72083333333333
+        ],
+        [
+          93,
+          69.7279761904762
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.6,
+          "y_m": 0.8,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 1.6,
+          "y_m": 1.2,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 1.4,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 0.8,
+          "y_m": 0.8,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "baseline",
+      "seed": 71,
+      "budget": 150,
+      "success": false,
+      "accessibility_pct": null,
+      "usable_area_m2": null,
+      "ergonomics_pct": null,
+      "distance_m": null,
+      "independent_score": null,
+      "runtime_ms": 455.7331999994858,
+      "evaluated": 150,
+      "valid_evaluations": 0,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [],
+      "placements": []
+    },
+    {
+      "room": "Compact",
+      "algorithm": "multi_grid",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 1.8300000000000014,
+      "ergonomics_pct": 50.0,
+      "distance_m": 4.225,
+      "independent_score": 52.573214285714286,
+      "runtime_ms": 408.0309999999372,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          26.925
+        ],
+        [
+          2,
+          40.18154761904762
+        ],
+        [
+          26,
+          52.41130952380952
+        ],
+        [
+          35,
+          52.542857142857144
+        ],
+        [
+          50,
+          52.573214285714286
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 14,
+          "row": 15,
+          "w_cells": 20,
+          "d_cells": 14,
+          "rotation_deg": 0,
+          "x_m": 1.4,
+          "y_m": 1.5
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 18,
+          "row": 9,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.8,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 8,
+          "row": 21,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 0.8,
+          "y_m": 2.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 18,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 1.8,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "genetic",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 75.0,
+      "usable_area_m2": 2.1800000000000024,
+      "ergonomics_pct": 75.0,
+      "distance_m": 3.1625000000000005,
+      "independent_score": 67.8202380952381,
+      "runtime_ms": 370.23409999983414,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          39.18630952380953
+        ],
+        [
+          2,
+          54.79821428571428
+        ],
+        [
+          9,
+          61.02202380952381
+        ],
+        [
+          93,
+          61.093452380952385
+        ],
+        [
+          94,
+          65.64583333333334
+        ],
+        [
+          111,
+          65.98869047619048
+        ],
+        [
+          125,
+          67.8202380952381
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.2,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 1.0,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 1.4,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 3.4,
+          "y_m": 2.0,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "baseline",
+      "seed": 103,
+      "budget": 150,
+      "success": false,
+      "accessibility_pct": null,
+      "usable_area_m2": null,
+      "ergonomics_pct": null,
+      "distance_m": null,
+      "independent_score": null,
+      "runtime_ms": 272.3759999998947,
+      "evaluated": 150,
+      "valid_evaluations": 0,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [],
+      "placements": []
+    },
+    {
+      "room": "Compact",
+      "algorithm": "multi_grid",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 75.0,
+      "usable_area_m2": 1.7800000000000014,
+      "ergonomics_pct": 25.0,
+      "distance_m": 3.6374999999999997,
+      "independent_score": 55.320238095238096,
+      "runtime_ms": 365.8728999998857,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          43.50119047619048
+        ],
+        [
+          21,
+          48.792857142857144
+        ],
+        [
+          49,
+          55.320238095238096
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 19,
+          "row": 7,
+          "w_cells": 20,
+          "d_cells": 14,
+          "rotation_deg": 0,
+          "x_m": 1.9,
+          "y_m": 0.7
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 5,
+          "row": 19,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 0.5,
+          "y_m": 1.9
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 23,
+          "row": 21,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 2.3,
+          "y_m": 2.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 13,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 1.3,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Compact",
+      "algorithm": "genetic",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 1.6600000000000013,
+      "ergonomics_pct": 75.0,
+      "distance_m": 1.625,
+      "independent_score": 78.12261904761905,
+      "runtime_ms": 331.0511999998198,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 167,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          49.7702380952381
+        ],
+        [
+          3,
+          52.16011904761905
+        ],
+        [
+          14,
+          55.19940476190476
+        ],
+        [
+          21,
+          72.89226190476191
+        ],
+        [
+          72,
+          72.98750000000001
+        ],
+        [
+          112,
+          77.82202380952381
+        ],
+        [
+          141,
+          78.12261904761905
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.2,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 1.6,
+          "y_m": 0.8,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 1.4,
+          "y_m": 2.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 0.0,
+          "y_m": 1.2,
+          "rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "baseline",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 40.0,
+      "usable_area_m2": 6.36999999999994,
+      "ergonomics_pct": 40.0,
+      "distance_m": 5.74,
+      "independent_score": 52.989732142857086,
+      "runtime_ms": 247.45919999986654,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          80.0
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 9,
+          "row": 30,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 0.9,
+          "y_m": 3.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 33,
+          "row": 9,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 9,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 34,
+          "row": 1,
+          "w_cells": 3,
+          "d_cells": 7,
+          "rotation_deg": 90,
+          "x_m": 3.4,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 35,
+          "row": 31,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 3.5,
+          "y_m": 3.1
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "multi_grid",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 60.0,
+      "usable_area_m2": 6.179999999999945,
+      "ergonomics_pct": 60.0,
+      "distance_m": 4.33,
+      "independent_score": 63.32946428571423,
+      "runtime_ms": 570.6918000005317,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          52.989732142857086
+        ],
+        [
+          2,
+          53.186607142857085
+        ],
+        [
+          3,
+          61.56607142857138
+        ],
+        [
+          5,
+          62.65089285714281
+        ],
+        [
+          15,
+          63.32946428571423
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 9,
+          "row": 30,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 0.9,
+          "y_m": 3.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 33,
+          "row": 9,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 9,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 34,
+          "row": 1,
+          "w_cells": 3,
+          "d_cells": 7,
+          "rotation_deg": 90,
+          "x_m": 3.4,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 14,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 1.4,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "genetic",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 5.5699999999999585,
+      "ergonomics_pct": 100.0,
+      "distance_m": 2.27,
+      "independent_score": 84.2397321428571,
+      "runtime_ms": 745.6545000004553,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 159,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          48.64598214285711
+        ],
+        [
+          3,
+          62.53928571428571
+        ],
+        [
+          7,
+          63.769642857142834
+        ],
+        [
+          33,
+          70.58571428571425
+        ],
+        [
+          36,
+          79.9723214285714
+        ],
+        [
+          37,
+          80.80223214285711
+        ],
+        [
+          67,
+          83.06562499999998
+        ],
+        [
+          87,
+          84.20401785714282
+        ],
+        [
+          133,
+          84.2397321428571
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.8,
+          "y_m": 2.1,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 3.45,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 3.0,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 1.0,
+          "y_m": 2.6,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 1.2,
+          "y_m": 0.8,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "baseline",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 40.0,
+      "usable_area_m2": 6.6299999999999475,
+      "ergonomics_pct": 40.0,
+      "distance_m": 6.04,
+      "independent_score": 52.69776785714281,
+      "runtime_ms": 293.4345999992729,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          80.0
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 20,
+          "row": 1,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 2.0,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 31,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 3.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 17,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.7
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 17,
+          "row": 36,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 1.7,
+          "y_m": 3.6
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 35,
+          "row": 18,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 3.5,
+          "y_m": 1.8
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "multi_grid",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 60.0,
+      "usable_area_m2": 6.609999999999949,
+      "ergonomics_pct": 60.0,
+      "distance_m": 4.63,
+      "independent_score": 63.19687499999995,
+      "runtime_ms": 532.3088000004645,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          52.69776785714281
+        ],
+        [
+          6,
+          54.16160714285709
+        ],
+        [
+          29,
+          63.17008928571423
+        ],
+        [
+          138,
+          63.19687499999995
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 20,
+          "row": 1,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 2.0,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 31,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 3.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 17,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.7
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 28,
+          "row": 32,
+          "w_cells": 3,
+          "d_cells": 7,
+          "rotation_deg": 90,
+          "x_m": 2.8,
+          "y_m": 3.2
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 15,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 1.5,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "genetic",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 5.719999999999949,
+      "ergonomics_pct": 80.0,
+      "distance_m": 2.8300000000000005,
+      "independent_score": 79.52321428571423,
+      "runtime_ms": 625.9118999996645,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          51.574553571428524
+        ],
+        [
+          4,
+          60.283035714285674
+        ],
+        [
+          9,
+          61.273214285714275
+        ],
+        [
+          20,
+          62.02455357142857
+        ],
+        [
+          30,
+          65.22678571428568
+        ],
+        [
+          33,
+          67.61473214285711
+        ],
+        [
+          36,
+          72.71651785714283
+        ],
+        [
+          43,
+          75.06964285714287
+        ],
+        [
+          73,
+          75.225
+        ],
+        [
+          93,
+          79.52321428571423
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 3.1,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 2.4,
+          "y_m": 0.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 1.2,
+          "y_m": 3.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 1.4,
+          "y_m": 1.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 2.8,
+          "y_m": 2.2,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "baseline",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 80.0,
+      "usable_area_m2": 5.20999999999997,
+      "ergonomics_pct": 80.0,
+      "distance_m": 3.44,
+      "independent_score": 73.92008928571425,
+      "runtime_ms": 277.50730000025214,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          76.2
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 22,
+          "row": 20,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 2.2,
+          "y_m": 2.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 33,
+          "row": 8,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 0.8
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 22,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.2
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 32,
+          "row": 1,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 3.2,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 16,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 1.6,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "multi_grid",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 4.90999999999998,
+      "ergonomics_pct": 100.0,
+      "distance_m": 2.37,
+      "independent_score": 83.54955357142855,
+      "runtime_ms": 643.5148000000481,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          73.92008928571425
+        ],
+        [
+          31,
+          79.11205357142853
+        ],
+        [
+          90,
+          83.04955357142855
+        ],
+        [
+          108,
+          83.54955357142855
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 22,
+          "row": 20,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 2.2,
+          "y_m": 2.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 33,
+          "row": 8,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 0.8
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 22,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.2
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 26,
+          "row": 1,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 2.6,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 13,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 1.3,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "genetic",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 5.569999999999955,
+      "ergonomics_pct": 80.0,
+      "distance_m": 2.69,
+      "independent_score": 79.9897321428571,
+      "runtime_ms": 670.8510999997088,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 167,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          40.791517857142836
+        ],
+        [
+          2,
+          57.058482142857116
+        ],
+        [
+          11,
+          73.15848214285711
+        ],
+        [
+          35,
+          77.21071428571426
+        ],
+        [
+          96,
+          79.86562499999997
+        ],
+        [
+          104,
+          79.90669642857144
+        ],
+        [
+          124,
+          79.9897321428571
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.8,
+          "y_m": 0.2,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 1.8,
+          "y_m": 0.0,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 3.0,
+          "y_m": 3.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 1.2,
+          "y_m": 3.2,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 1.2,
+          "y_m": 1.8,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "baseline",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 60.0,
+      "usable_area_m2": 3.6199999999999917,
+      "ergonomics_pct": 80.0,
+      "distance_m": 4.61,
+      "independent_score": 64.64374999999998,
+      "runtime_ms": 239.88809999991645,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          72.2
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 20,
+          "row": 23,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 2.0,
+          "y_m": 2.3
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 14,
+          "row": 18,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 1.4,
+          "y_m": 1.8
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 22,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.2
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 32,
+          "row": 10,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 3.2,
+          "y_m": 1.0
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 24,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 2.4,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "multi_grid",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 60.0,
+      "usable_area_m2": 3.7699999999999876,
+      "ergonomics_pct": 80.0,
+      "distance_m": 4.41,
+      "independent_score": 65.14151785714284,
+      "runtime_ms": 471.9626000005519,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          64.64374999999998
+        ],
+        [
+          7,
+          64.96294642857143
+        ],
+        [
+          13,
+          65.14151785714284
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 20,
+          "row": 23,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 2.0,
+          "y_m": 2.3
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 14,
+          "row": 18,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 1.4,
+          "y_m": 1.8
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 22,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.2
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 32,
+          "row": 10,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 3.2,
+          "y_m": 1.0
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 14,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 1.4,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "genetic",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 4.749999999999979,
+      "ergonomics_pct": 80.0,
+      "distance_m": 2.81,
+      "independent_score": 78.14955357142856,
+      "runtime_ms": 419.60070000004634,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 177,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          52.059821428571354
+        ],
+        [
+          3,
+          71.75133928571427
+        ],
+        [
+          17,
+          77.18839285714283
+        ],
+        [
+          46,
+          78.14955357142856
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 1.0,
+          "y_m": 2.2,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 2.2,
+          "y_m": 0.2,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 3.15,
+          "y_m": 0.8,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 1.0,
+          "y_m": 1.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 2.6,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "baseline",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 80.0,
+      "usable_area_m2": 6.309999999999954,
+      "ergonomics_pct": 60.0,
+      "distance_m": 4.18,
+      "independent_score": 67.79062499999995,
+      "runtime_ms": 157.03810000013618,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          80.0
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 1,
+          "row": 12,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.2
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 32,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 3.2,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 33,
+          "row": 21,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 2.1
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 17,
+          "row": 1,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 1.7,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 33,
+          "row": 35,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 3.5
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "multi_grid",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 80.0,
+      "usable_area_m2": 6.4299999999999535,
+      "ergonomics_pct": 60.0,
+      "distance_m": 3.66,
+      "independent_score": 68.7959821428571,
+      "runtime_ms": 545.4349999999977,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 160,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          67.79062499999995
+        ],
+        [
+          3,
+          68.62499999999996
+        ],
+        [
+          6,
+          68.7959821428571
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 1,
+          "row": 12,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.2
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 32,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 3.2,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 33,
+          "row": 21,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 2.1
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 17,
+          "row": 1,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 1.7,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Chair",
+          "type": "chair",
+          "col": 25,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 2.5,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Student",
+      "algorithm": "genetic",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 3.7800000000000007,
+      "ergonomics_pct": 100.0,
+      "distance_m": 2.4099999999999997,
+      "independent_score": 82.41875,
+      "runtime_ms": 658.730199999809,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          58.45401785714285
+        ],
+        [
+          4,
+          69.03839285714284
+        ],
+        [
+          26,
+          70.61249999999997
+        ],
+        [
+          46,
+          79.15133928571427
+        ],
+        [
+          122,
+          82.41875
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.6,
+          "y_m": 1.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 2.6,
+          "y_m": 0.0,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 0.8,
+          "y_m": 2.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 1.2,
+          "y_m": 0.8,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 0.8,
+          "y_m": 3.4,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "baseline",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 5.949999999999955,
+      "ergonomics_pct": 50.0,
+      "distance_m": 6.125,
+      "independent_score": 57.129166666666634,
+      "runtime_ms": 426.68830000002345,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          94.4
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 30,
+          "row": 26,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 3.0,
+          "y_m": 2.6
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 21,
+          "row": 1,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 2.1,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 43,
+          "row": 11,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 4.3,
+          "y_m": 1.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 9,
+          "row": 29,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 0.9,
+          "y_m": 2.9
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 19,
+          "row": 33,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.9,
+          "y_m": 3.3
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 1,
+          "row": 8,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 0.8
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "multi_grid",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 66.66666666666667,
+      "usable_area_m2": 6.139999999999948,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 4.616666666666666,
+      "independent_score": 65.99388888888885,
+      "runtime_ms": 801.1090999998487,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          57.129166666666634
+        ],
+        [
+          6,
+          57.7880555555555
+        ],
+        [
+          24,
+          64.95416666666664
+        ],
+        [
+          121,
+          65.87388888888886
+        ],
+        [
+          131,
+          65.99388888888885
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 30,
+          "row": 26,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 3.0,
+          "y_m": 2.6
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 21,
+          "row": 1,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 2.1,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 43,
+          "row": 11,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 4.3,
+          "y_m": 1.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 9,
+          "row": 29,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 0.9,
+          "y_m": 2.9
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 20,
+          "row": 31,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 2.0,
+          "y_m": 3.1
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 16,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 1.6,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "genetic",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 5.309999999999959,
+      "ergonomics_pct": 83.33333333333333,
+      "distance_m": 3.9166666666666665,
+      "independent_score": 77.20472222222219,
+      "runtime_ms": 766.3829000002806,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 155,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          37.0486111111111
+        ],
+        [
+          2,
+          57.51638888888889
+        ],
+        [
+          24,
+          75.25138888888888
+        ],
+        [
+          147,
+          77.20472222222219
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.6,
+          "y_m": 0.2,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 1.6,
+          "y_m": 2.2,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 1.6,
+          "y_m": 0.2,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 3.8,
+          "y_m": 1.6,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 4.4,
+          "y_m": 3.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 3.0,
+          "y_m": 1.2,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "baseline",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 5.859999999999959,
+      "ergonomics_pct": 50.0,
+      "distance_m": 5.991666666666667,
+      "independent_score": 56.51722222222219,
+      "runtime_ms": 301.3405000001512,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 162,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          93.8
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 30,
+          "row": 5,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 3.0,
+          "y_m": 0.5
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 1,
+          "row": 26,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.6
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 18,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 1.8,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 23,
+          "row": 33,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 2.3,
+          "y_m": 3.3
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 38,
+          "row": 33,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 3.8,
+          "y_m": 3.3
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 45,
+          "row": 21,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 4.5,
+          "y_m": 2.1
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "multi_grid",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 66.66666666666667,
+      "usable_area_m2": 5.409999999999977,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 5.05,
+      "independent_score": 64.10194444444443,
+      "runtime_ms": 1075.036799999907,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 162,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          56.51722222222219
+        ],
+        [
+          8,
+          56.9222222222222
+        ],
+        [
+          46,
+          57.10416666666664
+        ],
+        [
+          47,
+          60.70277777777776
+        ],
+        [
+          52,
+          63.65638888888888
+        ],
+        [
+          56,
+          63.72305555555555
+        ],
+        [
+          61,
+          64.10194444444443
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 30,
+          "row": 5,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 3.0,
+          "y_m": 0.5
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 1,
+          "row": 26,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.6
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 18,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 1.8,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 23,
+          "row": 33,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 2.3,
+          "y_m": 3.3
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 12,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.2
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 45,
+          "row": 25,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 4.5,
+          "y_m": 2.5
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "genetic",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 5.249999999999991,
+      "ergonomics_pct": 83.33333333333333,
+      "distance_m": 5.3500000000000005,
+      "independent_score": 74.35972222222222,
+      "runtime_ms": 766.6326999997182,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 154,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          35.4275
+        ],
+        [
+          2,
+          40.51472222222221
+        ],
+        [
+          4,
+          47.19444444444442
+        ],
+        [
+          8,
+          61.96250000000001
+        ],
+        [
+          23,
+          69.57305555555557
+        ],
+        [
+          100,
+          70.96555555555554
+        ],
+        [
+          121,
+          74.35972222222222
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 4.1,
+          "y_m": 0.2,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 0.8,
+          "y_m": 1.8,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 1.0,
+          "y_m": 0.8,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 4.2,
+          "y_m": 2.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 3.6,
+          "y_m": 3.15,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 2.2,
+          "y_m": 0.6,
+          "rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "baseline",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 6.2399999999999505,
+      "ergonomics_pct": 33.333333333333336,
+      "distance_m": 6.625,
+      "independent_score": 51.846666666666636,
+      "runtime_ms": 353.8705000000846,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          75.5
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 24,
+          "row": 1,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 2.4,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 15,
+          "row": 30,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 1.5,
+          "y_m": 3.0
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 41,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 4.1,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 14,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.4
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 2,
+          "row": 33,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.2,
+          "y_m": 3.3
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 45,
+          "row": 16,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 4.5,
+          "y_m": 1.6
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "multi_grid",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 66.66666666666667,
+      "usable_area_m2": 5.799999999999958,
+      "ergonomics_pct": 50.0,
+      "distance_m": 5.333333333333333,
+      "independent_score": 59.727777777777746,
+      "runtime_ms": 835.6205000000045,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          51.846666666666636
+        ],
+        [
+          2,
+          52.42194444444442
+        ],
+        [
+          58,
+          59.08666666666663
+        ],
+        [
+          63,
+          59.49416666666663
+        ],
+        [
+          79,
+          59.64361111111107
+        ],
+        [
+          85,
+          59.727777777777746
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 24,
+          "row": 1,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 2.4,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 15,
+          "row": 30,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 1.5,
+          "y_m": 3.0
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 41,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 4.1,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 14,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.4
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 41,
+          "row": 14,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 4.1,
+          "y_m": 1.4
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 13,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 1.3,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "genetic",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 4.399999999999989,
+      "ergonomics_pct": 83.33333333333333,
+      "distance_m": 4.766666666666667,
+      "independent_score": 73.0111111111111,
+      "runtime_ms": 794.3772999997236,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 152,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          57.521111111111104
+        ],
+        [
+          36,
+          59.95916666666666
+        ],
+        [
+          59,
+          67.10999999999997
+        ],
+        [
+          69,
+          72.89916666666666
+        ],
+        [
+          137,
+          73.0111111111111
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 3.6,
+          "y_m": 0.6,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 0.8,
+          "y_m": 2.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 4.0,
+          "y_m": 2.6,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 0.0,
+          "y_m": 0.8,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 3.0,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 2.4,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "baseline",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 16.666666666666668,
+      "usable_area_m2": 1.1900000000000008,
+      "ergonomics_pct": 83.33333333333333,
+      "distance_m": 7.5249999999999995,
+      "independent_score": 49.825833333333335,
+      "runtime_ms": 223.58210000038525,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          74.7
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 1,
+          "row": 17,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.7
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 30,
+          "row": 20,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 3.0,
+          "y_m": 2.0
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 30,
+          "row": 1,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 3.0,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 16,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 1.6,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 27,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.7
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 43,
+          "row": 3,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 4.3,
+          "y_m": 0.3
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "multi_grid",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 16.666666666666668,
+      "usable_area_m2": 1.1900000000000008,
+      "ergonomics_pct": 100.0,
+      "distance_m": 7.5249999999999995,
+      "independent_score": 53.159166666666664,
+      "runtime_ms": 1001.5757000001031,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          49.825833333333335
+        ],
+        [
+          88,
+          53.159166666666664
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 1,
+          "row": 17,
+          "w_cells": 19,
+          "d_cells": 9,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.7
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 30,
+          "row": 20,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 3.0,
+          "y_m": 2.0
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 30,
+          "row": 1,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 3.0,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 16,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 1.6,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 43,
+          "row": 7,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 4.3,
+          "y_m": 0.7
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 43,
+          "row": 28,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 4.3,
+          "y_m": 2.8
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "genetic",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 4.979999999999989,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 4.366666666666666,
+      "independent_score": 73.44611111111111,
+      "runtime_ms": 555.7627999996839,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 158,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          42.13694444444441
+        ],
+        [
+          2,
+          51.14944444444443
+        ],
+        [
+          8,
+          51.55583333333333
+        ],
+        [
+          11,
+          54.55916666666667
+        ],
+        [
+          25,
+          61.65194444444444
+        ],
+        [
+          59,
+          70.07555555555554
+        ],
+        [
+          88,
+          73.44611111111111
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 0.8,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 2.4,
+          "y_m": 1.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 2.8,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 4.45,
+          "y_m": 3.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 4.15,
+          "y_m": 0.2,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 0.0,
+          "y_m": 2.0,
+          "rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "baseline",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 33.333333333333336,
+      "usable_area_m2": 5.249999999999966,
+      "ergonomics_pct": 33.333333333333336,
+      "distance_m": 6.983333333333333,
+      "independent_score": 46.83749999999998,
+      "runtime_ms": 227.8678000002401,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          72.0
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 13,
+          "row": 20,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 1.3,
+          "y_m": 2.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 23,
+          "row": 20,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 2.3,
+          "y_m": 2.0
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 8,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 0.8
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 20,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 2.0,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 43,
+          "row": 27,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 4.3,
+          "y_m": 2.7
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 34,
+          "row": 33,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 3.4,
+          "y_m": 3.3
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "multi_grid",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 5.009999999999979,
+      "ergonomics_pct": 66.66666666666667,
+      "distance_m": 6.091666666666666,
+      "independent_score": 57.846388888888875,
+      "runtime_ms": 1105.3710000005594,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 161,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          46.83749999999998
+        ],
+        [
+          2,
+          57.504722222222206
+        ],
+        [
+          3,
+          57.67555555555553
+        ],
+        [
+          7,
+          57.779166666666654
+        ],
+        [
+          18,
+          57.846388888888875
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 13,
+          "row": 20,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 1.3,
+          "y_m": 2.0
+        },
+        {
+          "furniture_id": "1",
+          "name": "Single bed",
+          "type": "bed",
+          "col": 23,
+          "row": 20,
+          "w_cells": 9,
+          "d_cells": 19,
+          "rotation_deg": 90,
+          "x_m": 2.3,
+          "y_m": 2.0
+        },
+        {
+          "furniture_id": "2",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 8,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 0.8
+        },
+        {
+          "furniture_id": "3",
+          "name": "Desk",
+          "type": "desk",
+          "col": 20,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 2.0,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "4",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 43,
+          "row": 27,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 4.3,
+          "y_m": 2.7
+        },
+        {
+          "furniture_id": "5",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 29,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 2.9,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Shared",
+      "algorithm": "genetic",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 83.33333333333333,
+      "usable_area_m2": 5.9399999999999595,
+      "ergonomics_pct": 83.33333333333333,
+      "distance_m": 4.208333333333333,
+      "independent_score": 74.44388888888886,
+      "runtime_ms": 523.0277000000569,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 153,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          42.225
+        ],
+        [
+          2,
+          54.532499999999985
+        ],
+        [
+          8,
+          55.270833333333314
+        ],
+        [
+          16,
+          55.725555555555545
+        ],
+        [
+          21,
+          73.60027777777779
+        ],
+        [
+          96,
+          74.44388888888886
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 2.0,
+          "y_m": 0.0,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 4.1,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 0.2,
+          "y_m": 1.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 2.6,
+          "y_m": 2.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 3.4,
+          "y_m": 3.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 2.4,
+          "y_m": 3.2,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "baseline",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 62.5,
+      "usable_area_m2": 14.189999999999777,
+      "ergonomics_pct": 62.5,
+      "distance_m": 6.856249999999999,
+      "independent_score": 64.88590909090898,
+      "runtime_ms": 734.2846999999892,
+      "evaluated": 150,
+      "valid_evaluations": 122,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          80.0
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 45,
+          "row": 16,
+          "w_cells": 14,
+          "d_cells": 20,
+          "rotation_deg": 90,
+          "x_m": 4.5,
+          "y_m": 1.6
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 29,
+          "row": 1,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 2.9,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 53,
+          "row": 36,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 5.3,
+          "y_m": 3.6
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 22,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 2.2,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 1,
+          "row": 28,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 2.8
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 33,
+          "row": 42,
+          "w_cells": 3,
+          "d_cells": 7,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 4.2
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 1,
+          "row": 39,
+          "w_cells": 5,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 3.9
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 1,
+          "row": 22,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.2
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "multi_grid",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 87.5,
+      "usable_area_m2": 13.899999999999785,
+      "ergonomics_pct": 75.0,
+      "distance_m": 5.018749999999999,
+      "independent_score": 74.91363636363626,
+      "runtime_ms": 2047.4068000003172,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          64.88590909090898
+        ],
+        [
+          2,
+          70.5790909090908
+        ],
+        [
+          20,
+          70.59090909090898
+        ],
+        [
+          21,
+          70.95045454545443
+        ],
+        [
+          24,
+          71.24590909090898
+        ],
+        [
+          60,
+          74.22545454545444
+        ],
+        [
+          87,
+          74.49318181818171
+        ],
+        [
+          146,
+          74.66999999999989
+        ],
+        [
+          147,
+          74.91363636363626
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 45,
+          "row": 16,
+          "w_cells": 14,
+          "d_cells": 20,
+          "rotation_deg": 90,
+          "x_m": 4.5,
+          "y_m": 1.6
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 29,
+          "row": 1,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 2.9,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 53,
+          "row": 36,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 5.3,
+          "y_m": 3.6
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 22,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 2.2,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 1,
+          "row": 28,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 2.8
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 33,
+          "row": 42,
+          "w_cells": 3,
+          "d_cells": 7,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 4.2
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 1,
+          "row": 15,
+          "w_cells": 5,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.5
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 14,
+          "row": 45,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 1.4,
+          "y_m": 4.5
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "genetic",
+      "seed": 7,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 11.259999999999845,
+      "ergonomics_pct": 100.0,
+      "distance_m": 4.1375,
+      "independent_score": 83.26636363636356,
+      "runtime_ms": 1592.3901999994996,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 154,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          50.29636363636361
+        ],
+        [
+          3,
+          63.23636363636356
+        ],
+        [
+          4,
+          73.34727272727265
+        ],
+        [
+          6,
+          75.52590909090901
+        ],
+        [
+          13,
+          80.06136363636355
+        ],
+        [
+          102,
+          83.26636363636356
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 4.2,
+          "y_m": 1.6,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "6",
+          "x_m": 2.8,
+          "y_m": 0.2,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 0.0,
+          "y_m": 1.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 2.2,
+          "y_m": 3.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 0.4,
+          "y_m": 3.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 2.6,
+          "y_m": 4.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "7",
+          "x_m": 2.6,
+          "y_m": 2.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 5.4,
+          "y_m": 0.8,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "baseline",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 25.0,
+      "usable_area_m2": 14.329999999999778,
+      "ergonomics_pct": 25.0,
+      "distance_m": 8.9625,
+      "independent_score": 45.128636363636254,
+      "runtime_ms": 985.9515000007377,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          80.0
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 24,
+          "row": 35,
+          "w_cells": 20,
+          "d_cells": 14,
+          "rotation_deg": 0,
+          "x_m": 2.4,
+          "y_m": 3.5
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 7,
+          "row": 35,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 0.7,
+          "y_m": 3.5
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 23,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.3
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 17,
+          "row": 1,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.7,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 37,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 3.7,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 1,
+          "row": 39,
+          "w_cells": 3,
+          "d_cells": 7,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 3.9
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 1,
+          "row": 31,
+          "w_cells": 5,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 3.1
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 46,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 4.6,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "multi_grid",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 13.88999999999979,
+      "ergonomics_pct": 50.0,
+      "distance_m": 7.362500000000001,
+      "independent_score": 57.23590909090899,
+      "runtime_ms": 813.9357999998538,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          45.128636363636254
+        ],
+        [
+          2,
+          50.96863636363625
+        ],
+        [
+          4,
+          51.107272727272615
+        ],
+        [
+          7,
+          51.36136363636352
+        ],
+        [
+          29,
+          56.197727272727164
+        ],
+        [
+          32,
+          56.19818181818171
+        ],
+        [
+          33,
+          56.627272727272626
+        ],
+        [
+          36,
+          57.1799999999999
+        ],
+        [
+          132,
+          57.23590909090899
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 24,
+          "row": 35,
+          "w_cells": 20,
+          "d_cells": 14,
+          "rotation_deg": 0,
+          "x_m": 2.4,
+          "y_m": 3.5
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 7,
+          "row": 35,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 0.7,
+          "y_m": 3.5
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 1,
+          "row": 23,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.3
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 17,
+          "row": 1,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.7,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 37,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 3.7,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 1,
+          "row": 39,
+          "w_cells": 3,
+          "d_cells": 7,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 3.9
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 55,
+          "row": 23,
+          "w_cells": 4,
+          "d_cells": 5,
+          "rotation_deg": 90,
+          "x_m": 5.5,
+          "y_m": 2.3
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 28,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 2.8,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "genetic",
+      "seed": 19,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 87.5,
+      "usable_area_m2": 10.799999999999846,
+      "ergonomics_pct": 100.0,
+      "distance_m": 5.01875,
+      "independent_score": 79.30909090909083,
+      "runtime_ms": 674.377899999854,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 151,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          54.33409090909086
+        ],
+        [
+          2,
+          61.095454545454515
+        ],
+        [
+          3,
+          70.14545454545447
+        ],
+        [
+          42,
+          71.78363636363628
+        ],
+        [
+          43,
+          73.09409090909084
+        ],
+        [
+          56,
+          79.08954545454539
+        ],
+        [
+          128,
+          79.30909090909083
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 1.4,
+          "y_m": 3.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "6",
+          "x_m": 4.0,
+          "y_m": 0.2,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 2.8,
+          "y_m": 1.0,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 4.6,
+          "y_m": 3.2,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 2.8,
+          "y_m": 0.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 3.2,
+          "y_m": 4.0,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "7",
+          "x_m": 1.0,
+          "y_m": 0.8,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 3.6,
+          "y_m": 2.8,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "baseline",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 13.319999999999798,
+      "ergonomics_pct": 62.5,
+      "distance_m": 7.6125,
+      "independent_score": 60.42363636363626,
+      "runtime_ms": 350.63309999986814,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          80.0
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 18,
+          "row": 35,
+          "w_cells": 20,
+          "d_cells": 14,
+          "rotation_deg": 0,
+          "x_m": 1.8,
+          "y_m": 3.5
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 6,
+          "row": 35,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 0.6,
+          "y_m": 3.5
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 35,
+          "row": 1,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 3.5,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 21,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 1,
+          "row": 15,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.5
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 52,
+          "row": 30,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 5.2,
+          "y_m": 3.0
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 54,
+          "row": 19,
+          "w_cells": 5,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 5.4,
+          "y_m": 1.9
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 13,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 1.3,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "multi_grid",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 62.5,
+      "usable_area_m2": 13.529999999999797,
+      "ergonomics_pct": 62.5,
+      "distance_m": 6.85625,
+      "independent_score": 64.12863636363626,
+      "runtime_ms": 808.0213000002914,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          60.42363636363626
+        ],
+        [
+          6,
+          60.64181818181808
+        ],
+        [
+          57,
+          63.09409090909081
+        ],
+        [
+          58,
+          64.07363636363627
+        ],
+        [
+          62,
+          64.12863636363626
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 18,
+          "row": 35,
+          "w_cells": 20,
+          "d_cells": 14,
+          "rotation_deg": 0,
+          "x_m": 1.8,
+          "y_m": 3.5
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 6,
+          "row": 35,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 0.6,
+          "y_m": 3.5
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 35,
+          "row": 1,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 3.5,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 1,
+          "row": 21,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 2.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 1,
+          "row": 15,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.5
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 52,
+          "row": 30,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 5.2,
+          "y_m": 3.0
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 55,
+          "row": 7,
+          "w_cells": 4,
+          "d_cells": 5,
+          "rotation_deg": 90,
+          "x_m": 5.5,
+          "y_m": 0.7
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 26,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 2.6,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "genetic",
+      "seed": 42,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 11.179999999999842,
+      "ergonomics_pct": 87.5,
+      "distance_m": 4.55,
+      "independent_score": 79.52636363636356,
+      "runtime_ms": 863.1106999991971,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 153,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          61.824545454545394
+        ],
+        [
+          7,
+          74.83818181818174
+        ],
+        [
+          53,
+          76.79409090909084
+        ],
+        [
+          61,
+          77.06727272727265
+        ],
+        [
+          81,
+          78.86772727272717
+        ],
+        [
+          116,
+          79.52636363636356
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 3.8,
+          "y_m": 0.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "6",
+          "x_m": 2.8,
+          "y_m": 3.6,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 5.2,
+          "y_m": 2.2,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 5.0,
+          "y_m": 3.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 2.2,
+          "y_m": 0.8,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 1.4,
+          "y_m": 0.6,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "7",
+          "x_m": 2.0,
+          "y_m": 2.2,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 0.0,
+          "y_m": 2.0,
+          "rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "baseline",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 75.0,
+      "usable_area_m2": 13.739999999999794,
+      "ergonomics_pct": 75.0,
+      "distance_m": 6.4624999999999995,
+      "independent_score": 70.96090909090898,
+      "runtime_ms": 391.32729999982985,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          77.8
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 33,
+          "row": 29,
+          "w_cells": 14,
+          "d_cells": 20,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 2.9
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 1,
+          "row": 16,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.6
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 35,
+          "row": 1,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 3.5,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 16,
+          "row": 1,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.6,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 1,
+          "row": 43,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 4.3
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 56,
+          "row": 9,
+          "w_cells": 3,
+          "d_cells": 7,
+          "rotation_deg": 90,
+          "x_m": 5.6,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 55,
+          "row": 40,
+          "w_cells": 4,
+          "d_cells": 5,
+          "rotation_deg": 90,
+          "x_m": 5.5,
+          "y_m": 4.0
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 55,
+          "row": 24,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 5.5,
+          "y_m": 2.4
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "multi_grid",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 75.0,
+      "usable_area_m2": 14.119999999999786,
+      "ergonomics_pct": 75.0,
+      "distance_m": 5.5874999999999995,
+      "independent_score": 72.42363636363626,
+      "runtime_ms": 1217.1112999994875,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          70.96090909090898
+        ],
+        [
+          3,
+          71.07363636363627
+        ],
+        [
+          4,
+          71.21545454545443
+        ],
+        [
+          9,
+          71.25727272727262
+        ],
+        [
+          22,
+          71.71090909090898
+        ],
+        [
+          85,
+          71.7699999999999
+        ],
+        [
+          88,
+          71.85545454545445
+        ],
+        [
+          92,
+          72.40545454545443
+        ],
+        [
+          94,
+          72.42363636363626
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 33,
+          "row": 29,
+          "w_cells": 14,
+          "d_cells": 20,
+          "rotation_deg": 90,
+          "x_m": 3.3,
+          "y_m": 2.9
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 1,
+          "row": 16,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.6
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 35,
+          "row": 1,
+          "w_cells": 10,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 3.5,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 16,
+          "row": 1,
+          "w_cells": 8,
+          "d_cells": 6,
+          "rotation_deg": 0,
+          "x_m": 1.6,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 1,
+          "row": 43,
+          "w_cells": 6,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 4.3
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 56,
+          "row": 9,
+          "w_cells": 3,
+          "d_cells": 7,
+          "rotation_deg": 90,
+          "x_m": 5.6,
+          "y_m": 0.9
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 46,
+          "row": 1,
+          "w_cells": 5,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 4.6,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 26,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 2.6,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "genetic",
+      "seed": 71,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 10.529999999999855,
+      "ergonomics_pct": 100.0,
+      "distance_m": 4.3125,
+      "independent_score": 81.81045454545446,
+      "runtime_ms": 757.223999999951,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 152,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          35.365
+        ],
+        [
+          2,
+          53.97681818181813
+        ],
+        [
+          3,
+          73.56409090909082
+        ],
+        [
+          56,
+          73.565909090909
+        ],
+        [
+          84,
+          74.01499999999993
+        ],
+        [
+          106,
+          76.44909090909084
+        ],
+        [
+          130,
+          81.81045454545446
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 4.4,
+          "y_m": 2.0,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "6",
+          "x_m": 2.8,
+          "y_m": 2.8,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 5.0,
+          "y_m": 0.0,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 3.8,
+          "y_m": 0.6,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 2.6,
+          "y_m": 0.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 2.0,
+          "y_m": 1.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "7",
+          "x_m": 4.2,
+          "y_m": 4.2,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 0.8,
+          "y_m": 1.0,
+          "rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "baseline",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 50.0,
+      "usable_area_m2": 14.409999999999766,
+      "ergonomics_pct": 62.5,
+      "distance_m": 8.0625,
+      "independent_score": 60.63227272727261,
+      "runtime_ms": 328.3860999999888,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          93.2
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 1,
+          "row": 19,
+          "w_cells": 20,
+          "d_cells": 14,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.9
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 52,
+          "row": 8,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 5.2,
+          "y_m": 0.8
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 52,
+          "row": 39,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 5.2,
+          "y_m": 3.9
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 40,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 4.0,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 1,
+          "row": 12,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.2
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 1,
+          "row": 40,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 4.0
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 47,
+          "row": 1,
+          "w_cells": 5,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 4.7,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 6,
+          "row": 45,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 0,
+          "x_m": 0.6,
+          "y_m": 4.5
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "multi_grid",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 75.0,
+      "usable_area_m2": 13.2699999999998,
+      "ergonomics_pct": 87.5,
+      "distance_m": 6.325,
+      "independent_score": 72.58954545454534,
+      "runtime_ms": 1118.862799999988,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 163,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          60.63227272727261
+        ],
+        [
+          2,
+          62.937272727272614
+        ],
+        [
+          3,
+          63.20727272727261
+        ],
+        [
+          4,
+          68.83727272727262
+        ],
+        [
+          6,
+          69.27818181818171
+        ],
+        [
+          8,
+          69.42363636363626
+        ],
+        [
+          9,
+          69.75090909090898
+        ],
+        [
+          32,
+          70.82318181818172
+        ],
+        [
+          98,
+          70.950909090909
+        ],
+        [
+          116,
+          71.78227272727261
+        ],
+        [
+          123,
+          72.49863636363627
+        ],
+        [
+          129,
+          72.58954545454534
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "name": "Double bed",
+          "type": "bed",
+          "col": 1,
+          "row": 19,
+          "w_cells": 20,
+          "d_cells": 14,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 1.9
+        },
+        {
+          "furniture_id": "6",
+          "name": "Loveseat",
+          "type": "sofa",
+          "col": 52,
+          "row": 8,
+          "w_cells": 7,
+          "d_cells": 14,
+          "rotation_deg": 90,
+          "x_m": 5.2,
+          "y_m": 0.8
+        },
+        {
+          "furniture_id": "1",
+          "name": "Desk",
+          "type": "desk",
+          "col": 52,
+          "row": 39,
+          "w_cells": 6,
+          "d_cells": 10,
+          "rotation_deg": 90,
+          "x_m": 5.2,
+          "y_m": 3.9
+        },
+        {
+          "furniture_id": "2",
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "col": 40,
+          "row": 1,
+          "w_cells": 6,
+          "d_cells": 8,
+          "rotation_deg": 90,
+          "x_m": 4.0,
+          "y_m": 0.1
+        },
+        {
+          "furniture_id": "3",
+          "name": "Drawers",
+          "type": "drawer",
+          "col": 1,
+          "row": 12,
+          "w_cells": 4,
+          "d_cells": 6,
+          "rotation_deg": 90,
+          "x_m": 0.1,
+          "y_m": 1.2
+        },
+        {
+          "furniture_id": "4",
+          "name": "Bookcase",
+          "type": "shelf",
+          "col": 1,
+          "row": 40,
+          "w_cells": 7,
+          "d_cells": 3,
+          "rotation_deg": 0,
+          "x_m": 0.1,
+          "y_m": 4.0
+        },
+        {
+          "furniture_id": "7",
+          "name": "Side table",
+          "type": "table",
+          "col": 26,
+          "row": 44,
+          "w_cells": 4,
+          "d_cells": 5,
+          "rotation_deg": 90,
+          "x_m": 2.6,
+          "y_m": 4.4
+        },
+        {
+          "furniture_id": "5",
+          "name": "Chair",
+          "type": "chair",
+          "col": 26,
+          "row": 1,
+          "w_cells": 4,
+          "d_cells": 4,
+          "rotation_deg": 90,
+          "x_m": 2.6,
+          "y_m": 0.1
+        }
+      ]
+    },
+    {
+      "room": "Large",
+      "algorithm": "genetic",
+      "seed": 103,
+      "budget": 150,
+      "success": true,
+      "accessibility_pct": 100.0,
+      "usable_area_m2": 9.829999999999876,
+      "ergonomics_pct": 100.0,
+      "distance_m": 4.25,
+      "independent_score": 81.66045454545448,
+      "runtime_ms": 831.7922999995062,
+      "evaluated": 150,
+      "valid_evaluations": 150,
+      "search_steps": 152,
+      "termination": "evaluation budget",
+      "convergence": [
+        [
+          1,
+          61.86636363636358
+        ],
+        [
+          9,
+          67.39499999999992
+        ],
+        [
+          17,
+          73.8627272727272
+        ],
+        [
+          128,
+          74.52818181818176
+        ],
+        [
+          132,
+          81.66045454545448
+        ]
+      ],
+      "placements": [
+        {
+          "furniture_id": "0",
+          "x_m": 0.8,
+          "y_m": 2.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "6",
+          "x_m": 2.4,
+          "y_m": 0.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "1",
+          "x_m": 4.8,
+          "y_m": 3.4,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "2",
+          "x_m": 4.4,
+          "y_m": 1.8,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "3",
+          "x_m": 0.0,
+          "y_m": 0.8,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "4",
+          "x_m": 1.6,
+          "y_m": 0.4,
+          "rotation_deg": 90
+        },
+        {
+          "furniture_id": "7",
+          "x_m": 3.2,
+          "y_m": 3.8,
+          "rotation_deg": 0
+        },
+        {
+          "furniture_id": "5",
+          "x_m": 5.55,
+          "y_m": 1.2,
+          "rotation_deg": 90
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "room": "All rooms",
+      "algorithm": "baseline",
+      "runs": 25,
+      "success_pct": 76.0,
+      "accessibility_pct_mean": 44.95614035087719,
+      "accessibility_pct_sd": 21.203150396689626,
+      "usable_area_m2_mean": 6.788421052631502,
+      "usable_area_m2_sd": 4.8304419663880065,
+      "ergonomics_pct_mean": 48.46491228070175,
+      "ergonomics_pct_sd": 24.402209659317943,
+      "distance_m_mean": 6.058092105263158,
+      "distance_m_sd": 1.465525409010644,
+      "independent_score_mean": 54.6684813359155,
+      "independent_score_sd": 11.36090869982741,
+      "runtime_ms_mean": 302.50438400005805,
+      "runtime_ms_sd": 198.57889155417118,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 112.88,
+      "valid_evaluations_sd": 64.97968913437491
+    },
+    {
+      "room": "All rooms",
+      "algorithm": "multi_grid",
+      "runs": 25,
+      "success_pct": 100,
+      "accessibility_pct_mean": 64.73333333333333,
+      "accessibility_pct_sd": 17.40004523195483,
+      "usable_area_m2_mean": 5.491999999999946,
+      "usable_area_m2_sd": 4.616266528989193,
+      "ergonomics_pct_mean": 68.06666666666666,
+      "ergonomics_pct_sd": 17.286595641967473,
+      "distance_m_mean": 4.501833333333333,
+      "distance_m_sd": 1.5518342687932,
+      "independent_score_mean": 64.20730930735928,
+      "independent_score_sd": 7.666039964049326,
+      "runtime_ms_mean": 652.360576000101,
+      "runtime_ms_sd": 440.2831796236384,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "All rooms",
+      "algorithm": "genetic",
+      "runs": 25,
+      "success_pct": 100,
+      "accessibility_pct_mean": 96.83333333333333,
+      "accessibility_pct_sd": 7.728015412913087,
+      "usable_area_m2_mean": 4.98759999999996,
+      "usable_area_m2_sd": 3.3041164729268098,
+      "ergonomics_pct_mean": 84.43333333333334,
+      "ergonomics_pct_sd": 14.057421922639694,
+      "distance_m_mean": 3.12415,
+      "distance_m_sd": 1.254318399828428,
+      "independent_score_mean": 77.7799182178932,
+      "independent_score_sd": 4.810123635901871,
+      "runtime_ms_mean": 570.469623999852,
+      "runtime_ms_sd": 303.7073730019197,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "baseline",
+      "runs": 5,
+      "success_pct": 60.0,
+      "accessibility_pct_mean": 22.222222222222225,
+      "accessibility_pct_sd": 19.245008972987527,
+      "usable_area_m2_mean": 1.9599999999999989,
+      "usable_area_m2_sd": 0.7044856279584378,
+      "ergonomics_pct_mean": 11.111111111111112,
+      "ergonomics_pct_sd": 19.245008972987527,
+      "distance_m_mean": 4.833333333333333,
+      "distance_m_sd": 1.029967637032025,
+      "independent_score_mean": 39.6,
+      "independent_score_sd": 10.963158000016847,
+      "runtime_ms_mean": 131.41318000016327,
+      "runtime_ms_sd": 46.1994781078063,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 90,
+      "valid_evaluations_sd": 82.15838362577492
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "multi_grid",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 73.33333333333334,
+      "accessibility_pct_sd": 14.907119849998596,
+      "usable_area_m2_mean": 1.6640000000000013,
+      "usable_area_m2_sd": 0.43437311150668656,
+      "ergonomics_pct_mean": 73.33333333333334,
+      "ergonomics_pct_sd": 14.907119849998596,
+      "distance_m_mean": 2.5433333333333334,
+      "distance_m_sd": 0.3187649778616076,
+      "independent_score_mean": 67.76666666666667,
+      "independent_score_sd": 4.230116888324587,
+      "runtime_ms_mean": 228.0975200001194,
+      "runtime_ms_sd": 25.147806054651017,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Hostel",
+      "algorithm": "genetic",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 100.0,
+      "accessibility_pct_sd": 0.0,
+      "usable_area_m2_mean": 1.914000000000001,
+      "usable_area_m2_sd": 0.26548069609672154,
+      "ergonomics_pct_mean": 86.66666666666667,
+      "ergonomics_pct_sd": 18.257418583505537,
+      "distance_m_mean": 1.6433333333333335,
+      "distance_m_sd": 0.3443189735631128,
+      "independent_score_mean": 80.37,
+      "independent_score_sd": 4.003512346816367,
+      "runtime_ms_mean": 257.3934399999416,
+      "runtime_ms_sd": 50.17833942189155,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Compact",
+      "algorithm": "baseline",
+      "runs": 5,
+      "success_pct": 20.0,
+      "accessibility_pct_mean": 25.0,
+      "accessibility_pct_sd": null,
+      "usable_area_m2_mean": 0.48000000000000026,
+      "usable_area_m2_sd": null,
+      "ergonomics_pct_mean": 50.0,
+      "ergonomics_pct_sd": null,
+      "distance_m_mean": 5.3875,
+      "distance_m_sd": null,
+      "independent_score_mean": 43.67142857142857,
+      "independent_score_sd": null,
+      "runtime_ms_mean": 273.2568999999785,
+      "runtime_ms_sd": 126.63045153255203,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 30,
+      "valid_evaluations_sd": 67.08203932499369
+    },
+    {
+      "room": "Compact",
+      "algorithm": "multi_grid",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 55.0,
+      "accessibility_pct_sd": 11.180339887498949,
+      "usable_area_m2_mean": 1.7640000000000022,
+      "usable_area_m2_sd": 0.7048616885602473,
+      "ergonomics_pct_mean": 55.0,
+      "ergonomics_pct_sd": 20.91650066335189,
+      "distance_m_mean": 4.132499999999999,
+      "distance_m_sd": 0.513078941294612,
+      "independent_score_mean": 56.04309523809524,
+      "independent_score_sd": 3.794958777698792,
+      "runtime_ms_mean": 316.1125399999946,
+      "runtime_ms_sd": 78.76070803481433,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Compact",
+      "algorithm": "genetic",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 90.0,
+      "accessibility_pct_sd": 13.693063937629153,
+      "usable_area_m2_mean": 2.0499999999999994,
+      "usable_area_m2_sd": 0.6231773423352258,
+      "ergonomics_pct_mean": 70.0,
+      "ergonomics_pct_sd": 11.180339887498949,
+      "distance_m_mean": 2.4,
+      "distance_m_sd": 0.662794745754672,
+      "independent_score_mean": 72.0577380952381,
+      "independent_score_sd": 4.773411079886695,
+      "runtime_ms_mean": 345.7892999998876,
+      "runtime_ms_sd": 57.82667211662146,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Student",
+      "algorithm": "baseline",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 60.0,
+      "accessibility_pct_sd": 20.0,
+      "usable_area_m2_mean": 5.627999999999961,
+      "usable_area_m2_sd": 1.2476457830650294,
+      "ergonomics_pct_mean": 60.0,
+      "ergonomics_pct_sd": 20.0,
+      "distance_m_mean": 4.802,
+      "distance_m_sd": 1.0829681435757934,
+      "independent_score_mean": 62.408392857142815,
+      "independent_score_sd": 9.34734998008481,
+      "runtime_ms_mean": 243.06545999988884,
+      "runtime_ms_sd": 52.80482421893868,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Student",
+      "algorithm": "multi_grid",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 72.0,
+      "accessibility_pct_sd": 17.88854381999832,
+      "usable_area_m2_mean": 5.579999999999963,
+      "usable_area_m2_sd": 1.2112390350380702,
+      "ergonomics_pct_mean": 72.0,
+      "ergonomics_pct_sd": 17.88854381999832,
+      "distance_m_mean": 3.88,
+      "distance_m_sd": 0.9184770002564027,
+      "independent_score_mean": 68.80267857142853,
+      "independent_score_sd": 8.547741999826599,
+      "runtime_ms_mean": 552.7826000003188,
+      "runtime_ms_sd": 62.36607185321114,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Student",
+      "algorithm": "genetic",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 100.0,
+      "accessibility_pct_sd": 0.0,
+      "usable_area_m2_mean": 5.077999999999968,
+      "usable_area_m2_sd": 0.8198597441025907,
+      "ergonomics_pct_mean": 88.0,
+      "ergonomics_pct_sd": 10.954451150103322,
+      "distance_m_mean": 2.602,
+      "distance_m_sd": 0.2500399968005121,
+      "independent_score_mean": 80.86419642857139,
+      "independent_score_sd": 2.4363438232907497,
+      "runtime_ms_mean": 624.1496799999368,
+      "runtime_ms_sd": 122.45779570441616,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Shared",
+      "algorithm": "baseline",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 40.0,
+      "accessibility_pct_sd": 14.907119849998598,
+      "usable_area_m2_mean": 4.897999999999966,
+      "usable_area_m2_sd": 2.103941539111749,
+      "ergonomics_pct_mean": 50.0,
+      "ergonomics_pct_sd": 20.41241452319315,
+      "distance_m_mean": 6.65,
+      "distance_m_sd": 0.6297596543303022,
+      "independent_score_mean": 52.43127777777775,
+      "independent_score_sd": 4.392765721812207,
+      "runtime_ms_mean": 306.6698400001769,
+      "runtime_ms_sd": 86.27582070954489,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Shared",
+      "algorithm": "multi_grid",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 53.333333333333336,
+      "accessibility_pct_sd": 21.73067468400883,
+      "usable_area_m2_mean": 4.709999999999972,
+      "usable_area_m2_sd": 2.012672352868178,
+      "ergonomics_pct_mean": 70.0,
+      "ergonomics_pct_sd": 18.257418583505537,
+      "distance_m_mean": 5.723333333333333,
+      "distance_m_sd": 1.141475044745954,
+      "independent_score_mean": 60.16583333333331,
+      "independent_score_sd": 5.10206564089607,
+      "runtime_ms_mean": 963.7426200000846,
+      "runtime_ms_sd": 138.51107710816999,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Shared",
+      "algorithm": "genetic",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 96.66666666666667,
+      "accessibility_pct_sd": 7.453559924999301,
+      "usable_area_m2_mean": 5.175999999999977,
+      "usable_area_m2_sd": 0.5585069381842869,
+      "ergonomics_pct_mean": 80.0,
+      "ergonomics_pct_sd": 7.453559924999295,
+      "distance_m_mean": 4.5216666666666665,
+      "distance_m_sd": 0.5555152763176028,
+      "independent_score_mean": 74.49311111111109,
+      "independent_score_sd": 1.6329102272277998,
+      "runtime_ms_mean": 681.2366799998927,
+      "runtime_ms_sd": 130.49610609229535,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Large",
+      "algorithm": "baseline",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 52.5,
+      "accessibility_pct_sd": 18.540496217739157,
+      "usable_area_m2_mean": 13.997999999999783,
+      "usable_area_m2_sd": 0.4590969396543486,
+      "ergonomics_pct_mean": 57.5,
+      "ergonomics_pct_sd": 18.957188610128878,
+      "distance_m_mean": 7.59125,
+      "distance_m_sd": 0.9895903508523114,
+      "independent_score_mean": 60.406272727272615,
+      "independent_score_sd": 9.551505654534004,
+      "runtime_ms_mean": 558.1165400000828,
+      "runtime_ms_sd": 290.56930202334524,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 144.4,
+      "valid_evaluations_sd": 12.521980673998822
+    },
+    {
+      "room": "Large",
+      "algorithm": "multi_grid",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 70.0,
+      "accessibility_pct_sd": 14.252192813739224,
+      "usable_area_m2_mean": 13.741999999999791,
+      "usable_area_m2_sd": 0.33818633916821006,
+      "ergonomics_pct_mean": 70.0,
+      "ergonomics_pct_sd": 14.252192813739224,
+      "distance_m_mean": 6.2299999999999995,
+      "distance_m_sd": 0.9438886487557743,
+      "independent_score_mean": 68.25827272727263,
+      "independent_score_sd": 7.398486997715943,
+      "runtime_ms_mean": 1201.0675999999876,
+      "runtime_ms_sd": 506.86820166210526,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    },
+    {
+      "room": "Large",
+      "algorithm": "genetic",
+      "runs": 5,
+      "success_pct": 100,
+      "accessibility_pct_mean": 97.5,
+      "accessibility_pct_sd": 5.5901699437494745,
+      "usable_area_m2_mean": 10.719999999999853,
+      "usable_area_m2_sd": 0.5783165223301031,
+      "ergonomics_pct_mean": 97.5,
+      "ergonomics_pct_sd": 5.5901699437494745,
+      "distance_m_mean": 4.45375,
+      "distance_m_sd": 0.34998883910776346,
+      "independent_score_mean": 81.11454545454538,
+      "independent_score_sd": 1.672917757187742,
+      "runtime_ms_mean": 943.7790199996016,
+      "runtime_ms_sd": 369.8393587333276,
+      "evaluated_mean": 150,
+      "evaluated_sd": 0.0,
+      "valid_evaluations_mean": 150,
+      "valid_evaluations_sd": 0.0
+    }
+  ]
+}

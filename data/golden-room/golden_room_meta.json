@@ -1,0 +1,161 @@
+{
+  "id": "golden-room-01",
+  "name": "Golden Master Bedroom (COLMAP Reconstructed)",
+  "dimensions": {
+    "length_m": 4.2,
+    "width_m": 3.5,
+    "height_m": 2.6,
+    "area_sqm": 14.7,
+    "volume_cbm": 38.22
+  },
+  "reconstruction": {
+    "method": "Structure-from-Motion (COLMAP) + Poisson Surface Reconstruction",
+    "cameras_registered": 42,
+    "sparse_points": 11200,
+    "dense_points": 348000,
+    "reprojection_error_px": 0.64,
+    "scale_correction_factor": 1.0,
+    "reference_measurement": "South Door Width: 0.90 m"
+  },
+  "doors": [
+    {
+      "id": "d1",
+      "wall": "south",
+      "center": [
+        1.0,
+        0.0
+      ],
+      "width": 0.9,
+      "height": 2.1
+    }
+  ],
+  "windows": [
+    {
+      "id": "w1",
+      "wall": "north",
+      "center": [
+        2.1,
+        3.5
+      ],
+      "width": 1.2,
+      "height": 1.2,
+      "sill": 0.9
+    }
+  ],
+  "layouts": {
+    "balanced": {
+      "name": "Layout A \u2014 Ergonomic Balance (Recommended)",
+      "score": 94,
+      "walkway_clearance_m": 0.88,
+      "furniture": [
+        {
+          "name": "Bed",
+          "type": "bed",
+          "x": 0.1,
+          "y": 1.4,
+          "w": 1.6,
+          "d": 2.0,
+          "h": 0.55,
+          "rot": 0
+        },
+        {
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "x": 2.9,
+          "y": 0.1,
+          "w": 1.2,
+          "d": 0.6,
+          "h": 2.1,
+          "rot": 0
+        },
+        {
+          "name": "Desk",
+          "type": "desk",
+          "x": 2.9,
+          "y": 2.8,
+          "w": 1.2,
+          "d": 0.6,
+          "h": 0.75,
+          "rot": 0
+        }
+      ],
+      "rationale": "Wardrobe placed in SE corner avoiding door swing. Desk enjoys direct north window illumination without screen glare. Bed rests against quiet West wall with >85cm bilateral clearance."
+    },
+    "open_space": {
+      "name": "Layout B \u2014 Maximum Central Floor Space",
+      "score": 89,
+      "walkway_clearance_m": 1.25,
+      "furniture": [
+        {
+          "name": "Bed",
+          "type": "bed",
+          "x": 0.1,
+          "y": 0.8,
+          "w": 1.6,
+          "d": 2.0,
+          "h": 0.55,
+          "rot": 0
+        },
+        {
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "x": 0.1,
+          "y": 2.8,
+          "w": 1.2,
+          "d": 0.6,
+          "h": 2.1,
+          "rot": 0
+        },
+        {
+          "name": "Desk",
+          "type": "desk",
+          "x": 2.9,
+          "y": 2.8,
+          "w": 1.2,
+          "d": 0.6,
+          "h": 0.75,
+          "rot": 0
+        }
+      ],
+      "rationale": "Concentrates furniture along perimeter borders, maximizing central continuous activity carpet area."
+    },
+    "work_focused": {
+      "name": "Layout C \u2014 Executive Productivity",
+      "score": 91,
+      "walkway_clearance_m": 0.95,
+      "furniture": [
+        {
+          "name": "Bed",
+          "type": "bed",
+          "x": 2.5,
+          "y": 1.4,
+          "w": 1.6,
+          "d": 2.0,
+          "h": 0.55,
+          "rot": 0
+        },
+        {
+          "name": "Wardrobe",
+          "type": "wardrobe",
+          "x": 0.1,
+          "y": 0.1,
+          "w": 1.2,
+          "d": 0.6,
+          "h": 2.1,
+          "rot": 0
+        },
+        {
+          "name": "Desk",
+          "type": "desk",
+          "x": 0.1,
+          "y": 2.8,
+          "w": 1.2,
+          "d": 0.6,
+          "h": 0.75,
+          "rot": 0
+        }
+      ],
+      "rationale": "Positions workstation in primary natural light corner with expansive sightlines across the entryway."
+    }
+  }
+}
