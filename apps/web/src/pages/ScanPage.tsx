@@ -22,7 +22,7 @@ export default function ScanPage() {
   const nativeCamera = useRef<HTMLInputElement>(null);
   const frame = useRef<HTMLCanvasElement | null>(null);
   const recording = useRoomRecorder();
-  const { state, error, previewUrl, elapsedSec, maxDurationSec, attachLivePreview } = recording;
+  const { state, error, camera, previewUrl, elapsedSec, maxDurationSec, attachLivePreview } = recording;
   const [startedCamera, setStartedCamera] = useState(false);
   const [selected, setSelected] = useState<Surface>("floor");
   const [still, setStill] = useState("");
@@ -110,6 +110,7 @@ export default function ScanPage() {
   }
 
   const cameraOn = startedCamera && !previewUrl && state !== "error";
+  const wideUnavailable = camera && !camera.views[0.5];
   const savedCount = Object.keys(images).length;
   return <div className="page">
     <Link to={roomId ? "/room/" + roomId + "/3d" : homeId ? "/home/" + homeId : "/"} className="back-link">
@@ -137,7 +138,7 @@ export default function ScanPage() {
             {points.map(([x, y], index) => <span key={index} style={{ left: x * 100 + "%", top: y * 100 + "%" }}>{index + 1}</span>)}
           </div>}
           {!cameraOn && !previewUrl && <p className="scan-empty">Choose a video file or use the rear camera on your phone.</p>}
-          {state === "requesting" && <p className="scan-video-overlay" role="status">Waiting for camera access…</p>}
+          {state === "requesting" && <p className="scan-video-overlay" role="status">{camera ? "Switching camera…" : "Waiting for camera access…"}</p>}
           {state === "recording" && <p className="scan-video-overlay scan-video-overlay--rec">Recording</p>}
         </div>
         {still && <p className="panel-note" role="status">{points.length < 4 ? "Tap the " + cornerNames[points.length] + " corner." : "Four corners marked."}</p>}
@@ -150,23 +151,30 @@ export default function ScanPage() {
             <button className="btn btn-primary" onClick={freezeFrame}>Use current frame</button>
             <button className="btn btn-secondary" onClick={() => gallery.current?.click()}>Change video</button>
           </> : state === "recording" ? <button className="btn btn-danger" onClick={recording.stopRecording}>Stop recording</button> : <>
+            {cameraOn && camera && <div className="segments camera-zoom" role="group" aria-label="Camera zoom">
+              {([0.5, 1] as const).map(zoom => <button type="button" key={zoom}
+                aria-pressed={camera.active === zoom} disabled={state === "requesting" || !camera.views[zoom]}
+                onClick={() => void recording.changeCamera(zoom)}>{zoom}×</button>)}
+            </div>}
             {!cameraOn ? <button className="btn btn-primary" onClick={() => {
               if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
                 nativeCamera.current?.click();
                 return;
               }
               setStartedCamera(true);
-              void recording.startCamera();
+              void recording.changeCamera();
             }}>Use phone camera</button> :
               <button className="btn btn-primary" disabled={state === "requesting"} onClick={recording.startRecording}>Start recording</button>}
             <button className="btn btn-secondary" onClick={() => gallery.current?.click()}>Upload video</button>
-            {state === "error" && <button className="btn btn-ghost" onClick={() => nativeCamera.current?.click()}>Open device camera</button>}
+            {(error || (cameraOn && wideUnavailable)) && <button className="btn btn-ghost" onClick={() => nativeCamera.current?.click()}>Open device camera</button>}
           </>}
           <input ref={gallery} aria-label="Upload a room video" type="file" accept="video/*" hidden
             onChange={e => { chooseVideo(e.target.files?.[0]); e.target.value = ""; }} />
           <input ref={nativeCamera} aria-label="Record with the device camera" type="file" accept="video/*" capture="environment" hidden
             onChange={e => { chooseVideo(e.target.files?.[0]); e.target.value = ""; }} />
         </footer>
+        {cameraOn && state === "idle" && wideUnavailable &&
+          <p className="panel-note">0.5× is unavailable here. Try the ultra-wide lens in your device camera.</p>}
       </section>
 
       <aside className="panel panel-padded form-stack">
