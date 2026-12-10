@@ -7,7 +7,8 @@ import uuid
 
 from fastapi import APIRouter, HTTPException, Response
 from database import get_db
-from models import CaptureIn, DoorIn, RoomCreate, RoomOut, Surface, WindowIn
+from models import CaptureIn, CapturedFurnitureIn, DoorIn, RoomCreate, RoomOut, Surface, WindowIn
+from optimizer.spatial import Box, footprint, opening_zone, placement_conflicts, room_door_zone
 
 router = APIRouter(prefix="/rooms", tags=["rooms"])
 
@@ -82,6 +83,97 @@ async def _store_capture(db, room_id: str, height: float, images: dict[str, byte
         """INSERT INTO room_surfaces (room_id, face, jpeg) VALUES (?, ?, ?)
            ON CONFLICT(room_id, face) DO UPDATE SET jpeg = excluded.jpeg""",
         [(room_id, face, jpeg) for face, jpeg in images.items()],
+    )
+
+
+def _place_detected_furniture(item, room, obstacles, placements):
+    def fits(pose):
+        box, opening = footprint(item, pose), opening_zone(item, pose)
+        return (box.inside(room)
+                and (opening is None or opening.inside(room))
+                and not any(placement_conflicts(box, opening, obstacle, None) for obstacle in obstacles)
+                and not any(placement_conflicts(box, opening, *other) for other in placements))
+
+    if item["x_m"] is not None and fits(item):
+        return item
+    preferred = footprint(item, item) if item["x_m"] is not None else None
+    candidates = []
+    for rotation in item.get("rotations", (0, 90, 180, 270)):
+        shape = footprint(item, {"x_m": 0, "y_m": 0, "rotation_deg": rotation})
+        limit_x, limit_y = room.right - shape.right, room.bottom - shape.bottom
+        if limit_x < 0 or limit_y < 0:
+            continue
+        # Include exact wall positions and bound the search for large rooms.
+        for ix in range(25):
+            for iy in range(25):
+                x, y = limit_x * ix / 24, limit_y * iy / 24
+                if preferred is not None:
+                    cost = (x + shape.right / 2 - (preferred.x + preferred.right) / 2) ** 2
+                    cost += (y + shape.bottom / 2 - (preferred.y + preferred.bottom) / 2) ** 2
+                else:
+                    cost = min(x, y, limit_x - x, limit_y - y)
+                candidates.append((cost, rotation != item["rotation_deg"], x, y, rotation))
+    for _, _, x, y, rotation in sorted(candidates):
+        pose = {**item, "x_m": x, "y_m": y, "rotation_deg": rotation}
+        if fits(pose):
+            return pose
+    return {**item, "x_m": None, "y_m": None}
+
+
+async def _store_detected_furniture(db, room_id: str, items: list[CapturedFurnitureIn],
+                                    room: Box, doors: list[dict], obstacles: list[dict]):
+    if not items:
+        return
+    cursor = await db.execute("SELECT * FROM furniture WHERE room_id = ?", (room_id,))
+    existing = [dict(row) for row in await cursor.fetchall()]
+    placements = []
+    for item in existing:
+        if item["x_m"] is not None and item["y_m"] is not None:
+            pose = {**item, "rotation_deg": item["rotation_deg"] or 0}
+            box = footprint(item, pose)
+            # Older manually entered angles can still reserve their solid footprint.
+            opening = opening_zone(item, pose) if pose["rotation_deg"] in (0, 90, 180, 270) else None
+            placements.append((box, opening))
+    occupied = [Box.sized(o["x_m"], o["y_m"], o["width_m"], o["depth_m"]) for o in obstacles]
+    for door in doors:
+        wall = door["wall"]
+        horizontal = wall in ("north", "south")
+        center = door["center"][0 if horizontal else 1]
+        span = room.right if horizontal else room.bottom
+        start, end = max(0, center - door["width"] / 2), min(span, center + door["width"] / 2)
+        if wall in ("north", "south", "east", "west") and end > start:
+            occupied.append(room_door_zone(room, wall, start, end))
+    names = {(item["type"], item["name"].strip().casefold()): item for item in existing}
+    rows = []
+    seen = set()
+    for item in items:
+        name_key = (item.type, item.name.strip().casefold())
+        if name_key in seen:
+            continue
+        seen.add(name_key)
+        previous = names.get(name_key)
+        if previous is not None:
+            if previous["x_m"] is None or previous["y_m"] is None:
+                turns = [angle for angle in json.loads(previous["rotations"]) if angle in (0, 90, 180, 270)] or [0, 90]
+                pose = _place_detected_furniture(
+                    {**previous, "x_m": item.x_m, "y_m": item.y_m,
+                     "rotation_deg": item.rotation_deg if item.rotation_deg in turns else turns[0],
+                     "rotations": turns}, room, occupied, placements)
+                if pose["x_m"] is not None:
+                    await db.execute("UPDATE furniture SET x_m = ?, y_m = ?, rotation_deg = ? WHERE id = ?",
+                                     (pose["x_m"], pose["y_m"], pose["rotation_deg"], previous["id"]))
+                    placements.append((footprint(pose, pose), opening_zone(pose, pose)))
+            continue
+        pose = _place_detected_furniture(item.model_dump(), room, occupied, placements)
+        if pose["x_m"] is not None:
+            placements.append((footprint(pose, pose), opening_zone(pose, pose)))
+        new_id = str(uuid.uuid4())[:8]
+        rows.append((new_id, room_id, item.name, item.type, item.width_m, item.depth_m,
+                     item.height_m, "[0, 90, 180, 270]", pose["x_m"], pose["y_m"], pose["rotation_deg"]))
+    await db.executemany(
+        """INSERT INTO furniture
+           (id, room_id, name, type, width_m, depth_m, height_m, rotations, x_m, y_m, rotation_deg)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", rows,
     )
 
 
@@ -162,6 +254,8 @@ async def create_room(body: RoomCreate):
             await db.execute("UPDATE home_slots SET room_id = ? WHERE id = ?", (room_id, body.slot_id))
         if images is not None and body.capture is not None:
             await _store_capture(db, room_id, body.capture.height_m, images)
+            await _store_detected_furniture(db, room_id, body.capture.furniture, Box.sized(0, 0, body.length_m, body.width_m),
+                                            json.loads(doors_json), obstacles)
         await db.commit()
         cursor = await db.execute(ROOMS_QUERY + " WHERE rooms.id = ?", (room_id,))
         return _room_out(await cursor.fetchone())
@@ -198,10 +292,13 @@ async def save_capture(room_id: str, body: CaptureIn):
     db = await get_db()
     try:
         await db.execute("BEGIN IMMEDIATE")
-        cursor = await db.execute("SELECT id FROM rooms WHERE id = ?", (room_id,))
-        if await cursor.fetchone() is None:
+        cursor = await db.execute("SELECT length_m, width_m, doors_json, obstacles_json FROM rooms WHERE id = ?", (room_id,))
+        room = await cursor.fetchone()
+        if room is None:
             raise HTTPException(404, "Room not found")
         await _store_capture(db, room_id, body.height_m, images)
+        await _store_detected_furniture(db, room_id, body.furniture, Box.sized(0, 0, room["length_m"], room["width_m"]),
+                                        json.loads(room["doors_json"]), json.loads(room["obstacles_json"]))
         await db.commit()
         cursor = await db.execute(ROOMS_QUERY + " WHERE rooms.id = ?", (room_id,))
         return _room_out(await cursor.fetchone())

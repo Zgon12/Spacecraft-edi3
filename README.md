@@ -8,12 +8,16 @@ The app supports standalone rooms and 1, 2, or 3 BHK home projects. Each preset 
 
 ### Model your room from a video
 
-1. Choose **Capture a room**, or open a room slot from a home project. Select **Use phone camera** on an HTTPS page, or select **Upload video** to open a compatible MP4 or WebM file.
-2. Pause the video on a frame showing a floor or wall. Select that surface and click **Use current frame**. Mark the four corners clockwise from top left, then save the surface. Repeat for other sides or use a different video.
-3. Enter the measured length, width, ceiling height, and any door or window openings. Open the 3D model to inspect the reconstructed rectangular shell and its video textures. Add furniture to plan layouts.
-4. On an existing room's 3D page, choose **Add room footage** to add or replace surfaces while keeping the room's floor plan and furniture.
+1. Choose **Capture a room**, or open a room slot in a home project. Use your phone camera on HTTPS or upload a compatible MP4 or WebM.
+2. Start in the middle of a rectangular room, facing the center of a wall. Hold the camera at roughly 1.4 m and turn slowly all the way around with the floor in view. Choose the lens used to record the clip.
+3. Select **Detect walls and furniture**. SpaceCraft calls the first wall North and uses the camera's turn to assign the other walls. Review the detected surfaces, furniture, and estimated dimensions. Select **Use measured dimensions** when you have measurements or the scan cannot estimate the scale.
+4. Build the 3D room. Detected furniture is added to the inventory and placed on the floor plan using the estimated pose or a nearby feasible pose. Pieces that cannot fit remain in the inventory as unplaced. Review estimated positions and sizes in the editor. For individual surfaces, **Use current frame** still lets you mark four corners manually.
 
-The browser corrects perspective on each marked image and submits the resulting JPEG. The raw video stays on the device. The model uses supplied measurements, with approximate door and window heights, and does not infer geometry, existing furniture, or adjacency from video. Camera permissions and supported codecs depend on the device and browser. See [RESEARCH.md](RESEARCH.md) for methods and limitations.
+In the 2D plan and 3D viewer, **Opening clearance** shows the edges and movement of room doors, wardrobe doors, and drawers. Red indicates an obstruction. Add any room doors when reviewing the scan. Layout suggestions reserve an inward door swing based on door width, hinged wardrobe leaves based on cabinet width, and drawer extension based on cabinet depth.
+
+Use **Try sample video** to open the slower 360-degree bedroom clip with preset estimated dimensions and lens. The video was rendered from Greg Zaal’s CC0 [Hotel Room panorama](https://polyhaven.com/a/hotel_room). The earlier clip is from the [Cayley Interior panorama](https://polyhaven.com/a/cayley_interior).
+
+The first automatic scan downloads the SegFormer ADE20K model for on-device inference. SpaceCraft saves the resulting JPEG textures and furniture data. The raw video stays on the device. Unseen areas may lack textures, and dimensions inferred with an assumed camera height are approximate. See [RESEARCH.md](RESEARCH.md) for the capture method and limitations.
 
 ## Install and run on Windows
 

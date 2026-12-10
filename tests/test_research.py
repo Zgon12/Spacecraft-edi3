@@ -3,7 +3,7 @@
 import unittest
 
 from benchmark import fixtures, run_case
-from optimizer.research import optimize
+from optimizer.research import optimize, select_alternatives
 from optimizer.spatial import OBJECTIVES, SpatialModel, access_zone, weights_for
 
 
@@ -99,7 +99,7 @@ class SpatialTests(unittest.TestCase):
             (180, (2, .25, 3, 1)), (270, (2.5, 1, 3.25, 2)),
         ):
             self.assertEqual(tuple(access_zone(cabinet, pose("cabinet", angle=angle), .75).values()), expected)
-        positions = [pose("cabinet"), pose("stool", 2.1, 1.6)]
+        positions = [pose("cabinet"), pose("stool", 2.1, 2.1)]
         pieces = [cabinet, item("stool", .4, .4)]
         model = SpatialModel(room(), pieces)
         self.assertTrue(model.is_valid(positions))
@@ -146,9 +146,54 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(result["layouts"], [])
                 self.assertEqual(result["evaluations"], 0)
 
+    def test_exact_fit_between_fixed_obstacles_off_the_lattice(self):
+        obstacles = [
+            {"x_m": 0, "y_m": 0, "width_m": .55, "depth_m": 2.1},
+            {"x_m": 1.13, "y_m": 0, "width_m": .97, "depth_m": 2.1},
+            {"x_m": .55, "y_m": 0, "width_m": .58, "depth_m": .43},
+            {"x_m": .55, "y_m": 1.23, "width_m": .58, "depth_m": .87},
+        ]
+        r = {"length_m": 2.1, "width_m": 2.1, "obstacles": obstacles}
+        piece = {**item(width=.58, depth=.8), "rotations": [0]}
+        for algorithm in ("multi_grid", "genetic"):
+            with self.subTest(algorithm=algorithm):
+                result = optimize(r, [piece], {}, algorithm=algorithm, budget=12)
+                self.assertEqual(result["evaluations"], 1)
+                self.assertEqual(len(result["layouts"]), 1)
+                placement = result["layouts"][0]["placements"][0]
+                self.assertAlmostEqual(placement["x_m"], .55)
+                self.assertAlmostEqual(placement["y_m"], .43)
+                self.assertTrue(SpatialModel(r, [piece]).is_valid([placement]))
+
+    def test_layout_alternatives_prefer_meaningful_changes(self):
+        ranked = [
+            ((("desk", x, 0, 0),), (score, [], {}))
+            for x, score in [(0, 85), (.1, 84.8), (.2, 84.7), (.5, 84.2), (1.0, 82)]
+        ]
+        self.assertEqual([layout[0][0][1] for layout in select_alternatives(ranked)], [0, .5, 1.0])
+
     def test_benchmark_run_reproducibility_except_timing(self):
         name, r, items = next(fixtures())
         first = run_case(name, r, items, "genetic", 7, 20)
         replay = run_case(name, r, items, "genetic", 7, 20)
         del first["runtime_ms"], replay["runtime_ms"]
         self.assertEqual(first, replay)
+
+
+
+class OpeningClearanceTests(unittest.TestCase):
+    def test_drawer_and_wardrobe_cannot_be_blocked_by_other_furniture(self):
+        for kind in ("drawer", "wardrobe"):
+            cabinet = {**item(), "id": "cabinet", "type": kind}
+            chair = {**item(), "id": "chair", "type": "chair", "width_m": .4, "depth_m": .4}
+            positions = [{"furniture_id": "cabinet", "x_m": 2, "y_m": 1, "rotation_deg": 0},
+                         {"furniture_id": "chair", "x_m": 2, "y_m": 1.8, "rotation_deg": 0}]
+            model = SpatialModel(room(), [cabinet, chair])
+            self.assertFalse(model.is_valid(positions))
+            self.assertFalse(model.is_valid(list(reversed(positions))))
+            positions[1]["x_m"] = .1
+            self.assertTrue(model.is_valid(positions))
+
+    def test_full_width_of_room_door_remains_clear(self):
+        wide = room(door_width=1.2)
+        self.assertFalse(SpatialModel(wide, [item()]).is_valid([pose(x=1.3, y=1.0)]))

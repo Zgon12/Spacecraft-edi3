@@ -10,7 +10,7 @@ Furniture clearance and multi-criteria arrangement appear in prior work. Merrell
 
 ## Model and constraints
 
-The floor is an axis-aligned rectangle of length L and width W. Each furniture pose uses an axis-aligned bounding box and an allowed quarter-turn orientation. The bounding-box anchor is its minimum x and y after rotation. A hard constraint rejects intersecting furniture, protrusions outside the room, unsupported orientations, nonpositive dimensions, fixed obstacles, collisions with fixed furniture, and overlap with the rectangular 0.8 m inward reservation at any door. Touching box edges is allowed. Existing positioned furniture excluded from a selection stays fixed. Applying a saved layout checks the current geometry against the stored snapshot inside the SQLite write transaction.
+The floor is an axis-aligned rectangle of length L and width W. Each furniture pose uses an axis-aligned bounding box and an allowed quarter-turn orientation. The bounding-box anchor is its minimum x and y after rotation. A hard constraint rejects intersecting furniture, protrusions outside the room, unsupported orientations, nonpositive dimensions, fixed obstacles, collisions with fixed furniture, and furniture bodies or operating space overlapping a room door reservation, or a furniture body blocking a hinged wardrobe or drawer. Each room door reserves an inward rectangle as deep as its clipped width. Wardrobe operating depth is the larger of 0.35 m and half its width, and drawer depth is the larger of 0.30 m and cabinet depth. Touching box edges is allowed. Existing positioned furniture excluded from a selection stays fixed. Applying a saved layout checks the current geometry against the stored snapshot inside the SQLite write transaction.
 
 Furniture usability, reachability, and user preferences are soft objectives. A clear functional zone can be unreachable because of a narrow corridor. Likewise, a reachable zone may still have part of its required operating area obstructed. The dashboard displays both measurements.
 
@@ -45,59 +45,58 @@ Custom inputs are normalized by dividing by their total. All values and clearanc
 
 ### Algorithms and architecture
 
-~~~text
-GRID SEARCH
-  Sort furniture by constraints and footprint
-  Generate seeded, shuffled candidate poses with the original placement rules
-  Reject poses that fail the rectangular hard constraints
-  At each complete layout, call the original or multi-objective evaluator
-  Stop at the complete-evaluation or partial-node budget
-  Return up to three distinct layouts in ranking order
+The original grid uses a bounded depth-first search over its placement candidates and ranks accepted layouts with the original objective. The two clearance-aware engines share legal pose pools and score complete layouts with the same five-objective evaluator.
 
-GENETIC SEARCH
-  Build a legal pose pool per item on a 0.20 m lattice and the exact room edges
-  Sample chromosomes and decode largest furniture first
-  Repair a conflicting gene by trying a bounded sample of legal poses
-  Reject failed repairs and skip duplicate decoded chromosomes
-  Keep two elites and choose parents by three-way tournaments
-  For each gene, choose a parent uniformly or mutate at probability 0.15
-  Stop at the evaluation or repair cap, 40 generations, or eight stalled generations
-  Return up to three distinct layouts in ranking order
-~~~
+- Build a pool for each movable piece on a 0.20 m lattice, using wider spacing for large rooms. Include exact wall, obstacle, and door-reservation contacts. Try contacts on both axes when the initial pool is empty for an orientation.
+- Construct layouts starting with the smallest pose pools. Alternate random samples with samples ranked by provisional clearance around each piece, wall proximity, and placement preferences.
+- Keep the 16 highest-scoring layouts. The multi-objective grid alternates fresh starts with local moves. The genetic search also combines poses from parents selected by three-way tournaments and repairs overlaps from the pose pools.
+- Refine individual pieces with 10 cm moves, 20 cm axial moves, and allowed rotations about the corner or centre. Reject overlapping poses before scoring and skip any previously evaluated arrangement.
+- Stop at the complete-evaluation or construction-attempt cap. Return the best layout and up to two alternatives. Prefer alternatives within four points of the best when a piece rotates or moves at least 35 cm.
 
-The target population is 30. A seed initializes a local pseudorandom generator. Candidate poses and evaluation traces are deterministic for identical inputs and software. Search execution and timing are independent of SQLite. FastAPI runs search in a worker thread and saves ranked placements, while React/Konva renders the backend's run-length encoded overlay and route coordinates. The existing 2D editor and Three.js viewer show applied layouts.
+A seed initializes a local pseudorandom generator. Identical inputs and software produce deterministic poses and evaluation traces. FastAPI runs the search in a worker thread and saves ranked placements. React/Konva renders the run-length encoded clearance overlay and route coordinates, and the 2D and Three.js views share applied geometry.
 
-For G grid cells and N items, the accessibility traversal has O(G log G) time and O(G) space. Raster marking is O(NG) in the worst case, with work limited to each footprint and its clearance margin. Functional zone scans and conflicts cost at most O(NG + N²). The grid search explores up to its capped partial nodes and can be exponential in N without caps. Candidate generation scales with sampled perimeter poses and footprint cell checks. With C precomputed poses across all items, the genetic pool takes O(C) storage and up to O(CN) initial hard-check work when fixed boxes are included. Bounded repair checks cost O(N²) per attempted chromosome with a constant alternative cap. Both searches store at most O(BN) poses, where B caps complete evaluations. The GA also holds its pose pools and a bounded population.
+For G grid cells and N items, the accessibility traversal takes O(G log G) time and O(G) space. Raster marking visits each footprint and its clearance margin. A bounded per-search cache reuses marked cells for small furniture footprints. Functional zone scans and conflicts cost at most O(NG + N²). The proposed searches store O(C + BN) poses for C precomputed poses and up to B evaluated layouts. A bounded sample of alternative poses makes each construction attempt O(N²) after the pools are built.
 
 ## Experiment
 
 Five manually specified rectangular fixtures represent a 3 × 3 m hostel room (3 pieces), 4 × 3 m compact bedroom (4), 4 × 4 m student bedroom (5), 5 × 4 m shared bedroom (6), and 6 × 5 m room (8). Fixtures use representative bed, desk, chair, cabinet and occasional seating dimensions, a 0.90 m doorway and a 1.20 m window. They are synthetic scenarios rather than surveyed rooms. Every fixture yielded a physically valid layout. Baseline failures on particular seeds mean the bounded search did not return an accepted layout.
 
-Tested seeds were 7, 19, 42, 71 and 103, with 150 allowed complete fitness evaluations per run, Student weights, 0.60 m clearance, and the keep-walkway preference enabled. The grid variants used the same candidate settings for these fixtures. The highest-ranked layout from each algorithm was passed to the same independent evaluator. Search time includes initialization and ranking, and excludes final visualization packaging and network/database work. The benchmark separately validates the winning placement geometry. Failure rows retain time and counts. Quality means are conditional on success.
+Tested seeds were 7, 19, 42, 71 and 103, with 150 allowed complete evaluations per run, Student weights, 0.60 m clearance, and the keep-walkway preference enabled. The benchmark validates the geometry of every returned layout. It reports the common score of each engine's highest-ranked layout. Search time includes initialization and ranking and excludes final visualization packaging and network or database work. Quality means use successful runs.
 
-| Search | Success | Accessibility % | Usable area m² | Ergonomics % | Travel m | Common score | Search ms | Evaluations |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Original grid + original score | 19/25 | 45.0 ± 21.2 | 6.79 ± 4.83 | 48.5 ± 24.4 | 6.06 ± 1.47 | 54.67 ± 11.36 | 303 ± 199 | 150 |
-| Original grid + new score | 25/25 | 64.7 ± 17.4 | 5.49 ± 4.62 | 68.1 ± 17.3 | 4.50 ± 1.55 | 64.21 ± 7.67 | 652 ± 440 | 150 |
-| Genetic + new score | 25/25 | 96.8 ± 7.7 | 4.99 ± 3.30 | 84.4 ± 14.1 | 3.12 ± 1.25 | 77.78 ± 4.81 | 570 ± 304 | 150 |
+| Search | Success | Reachable furniture % | Reachable area m² | Conflict-free zones % | Travel m | Common score | Search ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original grid | 19/25 | 45.0 ± 21.2 | 6.79 ± 4.83 | 48.5 ± 24.4 | 6.06 ± 1.47 | 54.67 ± 11.36 | 244 ± 106 |
+| Multi-objective grid | 25/25 | 100.0 ± 0.0 | 6.32 ± 4.09 | 96.3 ± 10.2 | 2.71 ± 0.85 | 83.08 ± 2.17 | 437 ± 217 |
+| Genetic | 25/25 | 96.7 ± 9.3 | 6.31 ± 3.93 | 98.0 ± 6.9 | 2.89 ± 0.82 | 82.15 ± 3.77 | 440 ± 231 |
 
-Entries show the mean and sample standard deviation across room–seed runs. Variation combines room and seed effects. The baseline succeeded on 3/5 hostel and 1/5 compact seeds, and 5/5 seeds in each larger room.
+Entries show mean and sample standard deviation across room–seed runs. The original grid succeeded on 3/5 hostel and 1/5 compact seeds, and 5/5 seeds in each larger room. Its aggregate area uses a different mix of rooms because failures are excluded.
 
-On the 19 matched successes, the multi-objective grid gained 10.70 score points and 21.36 percentage points of accessibility, with 0.03 m² less reachable area and 452 ms more search time on average. Genetic search gained 23.73 score points and 53.51 percentage points of accessibility, with 0.86 m² less reachable area and 341 ms more search time. The larger differences in the unpaired area column partly reflect which fixtures the baseline solved. The genetic search also uses a broader position pool, so the comparison does not isolate the effect of tournament selection from the effect of pose coverage. Per-room summaries and search traces are in the [CSV](benchmarks/summary.csv) and [JSON](benchmarks/results.json).
+### Paired results against the previous implementation
+
+| Search | Common score, before → after | Reachable furniture, before → after | Travel, before → after | Higher score |
+| --- | ---: | ---: | ---: | ---: |
+| Multi-objective grid | 64.21 → 83.08 | 64.7% → 100.0% | 4.50 m → 2.71 m | 25/25 |
+| Genetic | 77.78 → 82.15 | 96.8% → 96.7% | 3.12 m → 2.89 m | 23/25 |
+
+Both revisions returned feasible layouts in all 25 matched cases. The results use synthetic rooms and the model's own clearance criteria. The archived per-room data and convergence traces are in the [benchmark CSV](benchmarks/summary.csv) and [benchmark JSON](benchmarks/results.json).
 
 ![Mean and sample standard deviation for six metrics](benchmarks/summary.png)
+
+## Automatic room capture
+
+Frame matching tracks the relative turn of a mostly stationary camera using image gradients projected onto a cylinder. The first view defines the North wall. [SegFormer ADE20K](https://huggingface.co/Xenova/segformer-b0-finetuned-ade-512-512) labels visible floor, architectural surfaces, and classes of furniture in a subset of the frames. Room dimensions can be supplied or estimated from the visible wall–floor junctions and an assumed camera height. A rectangular shell uses projected image pixels on each matching face. Unseen regions use a solid fill or an untextured wall. Repeated furniture observations are merged using class and estimated floor position. Catalog dimensions and supported quarter-turns produce editable furniture proxies.
 
 ## Limitations and next work
 
 1. Validate clearance and zone depth assumptions using measured furniture, real rooms, and user trials. Model alternate approach sides and actual door leaves, turning space, and nonrectangular rooms.
-2. Strengthen the experiment with more and held-out fixtures, multiple profiles, paired uncertainty intervals, and wall-time-matched runs. Use identical pose pools when comparing genetic search with an equally broad random or grid control. Evaluate against external usability judgments because the common score shares the proposed training objective.
+2. Strengthen the experiment with more and held-out fixtures, multiple profiles, paired uncertainty intervals, and wall-time-matched runs. Match the initialization and refinement schedule to isolate the effect of genetic crossover. Evaluate against external usability judgments because the common score shares the proposed training objective.
 3. Quantify discretization sensitivity and add measurement perturbation trials for placement robustness. The optimizer currently uses rectangular footprints, quarter turns, and deterministic dimensions.
-4. Extend guided room capture to automatic geometry and validate scale recovery. The current capture uses a projective transform to rectify manually selected surfaces from real video frames. It maps those textures to a measured rectangular model with user-entered openings. Each room in a BHK project is modeled separately. Automatic multi-view geometry, object detection, and room-to-room registration remain future work. The bundled example remains illustrative.
+4. Validate room-scale estimates and furniture positions on real handheld videos with measured ground truth. Automatic capture assumes a rectangular room and a slow turn from near its center. Room labels are relative to the first view. Each room in a BHK project is modeled separately.
 
 ## Faculty presentation sequence
 
 1. Load **Demo bedroom**, open **Optimize Layout**, keep Student and 0.60 m clearance, clear **Prioritize usable exits** for this comparison, and run **Compare all searches**. With that preference enabled, the baseline can exhaust the default budget on this demo room.
 2. Select **Original grid** and **Genetic algorithm** in the table. Compare the common scores and search times. Toggle **Heatmap**, **Routes**, and **Access zones**, then select a furniture item to explain its route or conflict.
-3. Switch to **Accessibility** or **Maximum usable space** and rerun Genetic. Explain the weight change and read the resulting objective values for that room. In the 3 × 3 m benchmark fixture, these two profiles select different poses at seed 42 with an 80-evaluation budget.
+3. Switch to **Accessibility** or **Maximum usable space** and rerun Genetic. Explain the weight change and read the resulting objective values for that room. The profile controls how the search trades off the five objectives.
 4. Apply a layout to the **2D plan**, then open the 3D view. The applied geometry is shared across both views.
 5. Show the result figure and summarize the matched trade-off between accessibility, floor area and computation. End with the proposed room measurements and user study.

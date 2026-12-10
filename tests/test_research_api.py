@@ -65,7 +65,7 @@ class ResearchApiTests(unittest.TestCase):
             "algorithm": "genetic", "fixed_furniture_ids": [fid], "budget": 15,
         })
         self.assertEqual(response.status_code, 422, response.text)
-        self.client.put(self.room + "/furniture/" + fid, json={"x_m": 2.5, "y_m": 2.5})
+        self.client.put(self.room + "/furniture/" + fid, json={"x_m": 2.5, "y_m": 1.8})
         response = self.client.post(self.room + "/optimize", json={
             "algorithm": "genetic", "fixed_furniture_ids": [fid], "budget": 15,
         })

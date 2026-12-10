@@ -41,9 +41,21 @@ export interface Window {
 
 export type Surface = "floor" | "north" | "south" | "east" | "west";
 
+export interface CapturedFurniture {
+  type: "bed" | "wardrobe" | "desk" | "table" | "chair" | "shelf" | "drawer" | "sofa";
+  name: string;
+  width_m: number;
+  depth_m: number;
+  height_m: number;
+  x_m: number | null;
+  y_m: number | null;
+  rotation_deg: 0 | 90;
+}
+
 export interface RoomCapture {
   height_m: number;
   surfaces: Partial<Record<Surface, string>>;
+  furniture?: CapturedFurniture[];
 }
 
 export interface HomeSlot {

@@ -1,38 +1,32 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Rect } from "react-konva";
+import { Line, Rect } from "react-konva";
 import { getRoom, listFurniture, updateFurniture } from "../api";
 import type { Furniture, FurnitureUpdate, Room } from "../api";
 import DraftPlan, { footprint, PlanFurniture } from "../components/DraftPlan";
+import { describeOpenings, overlaps } from "../components/openingClearance";
 import RoomHeader from "../components/RoomHeader";
 
 type Box = { x: number; y: number; w: number; d: number };
 const placed = (item: Furniture) => item.x_m !== null && item.y_m !== null;
 const round = (n: number) => Math.round(n * 100) / 100;
 const box = (item: Furniture): Box => ({ x: item.x_m ?? 0, y: item.y_m ?? 0, ...footprint(item) });
-const overlap = (a: Box, b: Box) => a.x < b.x + b.w - 1e-7 && a.x + a.w > b.x + 1e-7 &&
-  a.y < b.y + b.d - 1e-7 && a.y + a.d > b.y + 1e-7;
-
-function reservations(room: Room): Box[] {
-  return room.doors.map(door => {
-    const [cx, cy] = door.center;
-    const half = door.width / 2;
-    switch (door.wall) {
-      case "north": return { x: cx - half, y: room.width_m - .8, w: door.width, d: .8 };
-      case "east": return { x: room.length_m - .8, y: cy - half, w: .8, d: door.width };
-      case "west": return { x: 0, y: cy - half, w: .8, d: door.width };
-      default: return { x: cx - half, y: 0, w: door.width, d: .8 };
-    }
-  });
-}
+const openingPieces = (items: Furniture[]) => items.filter(placed).map(item => ({
+  id: item.id, name: item.name, type: item.type, x: item.x_m!, y: item.y_m!,
+  w: item.width_m, d: item.depth_m, rot: item.rotation_deg,
+}));
 
 function issue(item: Furniture, items: Furniture[], room: Room) {
   const bounds = box(item);
   if (bounds.x < 0 || bounds.y < 0 || bounds.x + bounds.w > room.length_m + 1e-7 ||
     bounds.y + bounds.d > room.width_m + 1e-7) return "Extends outside the room";
-  if (reservations(room).some(door => overlap(bounds, door))) return "Blocks a doorway";
-  if (items.some(other => item.id !== other.id && placed(other) && overlap(bounds, box(other)))) return "Overlaps another piece";
+  if (items.some(other => item.id !== other.id && placed(other) && overlaps(bounds, box(other)))) return "Overlaps another piece";
+  const openings = describeOpenings(room, openingPieces([...items.filter(p => p.id !== item.id), item]));
+  const opened = openings.find(o => o.id === item.id && o.blockers.length);
+  if (opened) return "Opening blocked by " + opened.blockers.join(", ");
+  const blocked = openings.find(o => o.blockingIds.includes(item.id));
+  if (blocked) return "Blocks " + blocked.label + " opening";
   return "";
 }
 
@@ -44,6 +38,7 @@ export default function PlanEditorPage() {
   const [coordinates, setCoordinates] = useState({ x: "", y: "" });
   const [grid, setGrid] = useState(true);
   const [snap, setSnap] = useState(true);
+  const [showOpenings, setShowOpenings] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -121,6 +116,7 @@ export default function PlanEditorPage() {
     if (current) position(current, Number(coordinates.x), Number(coordinates.y));
   }
 
+  const openings = room && showOpenings ? describeOpenings(room, openingPieces(items)) : [];
   const current = items.find(item => item.id === selected);
   const conflicts = room ? items.filter(item => placed(item) && issue(item, items, room)).length : 0;
 
@@ -132,13 +128,24 @@ export default function PlanEditorPage() {
         <header className="panel-heading"><h2>Floor plan</h2><div className="actions">
           <label className="check-row"><input type="checkbox" checked={grid} onChange={e => setGrid(e.target.checked)} />Grid</label>
           <label className="check-row"><input type="checkbox" checked={snap} onChange={e => setSnap(e.target.checked)} />Snap</label>
+          <label className="check-row"><input type="checkbox" checked={showOpenings} onChange={e => setShowOpenings(e.target.checked)} />Opening clearance</label>
         </div></header>
         <DraftPlan room={room} grid={grid} label="Editable floor plan" maxHeight={495}>
           {projection => <>
-            {reservations(room).map((door, index) => <Rect key={index} x={projection.x(door.x)} y={projection.y(door.y + door.d)}
-              width={door.w * projection.scale} height={door.d * projection.scale} fill="#caa65a" opacity={.12} listening={false} />)}
+            {openings.map(({id, bounds, front, motion, blockers}) => {
+              const color = blockers.length ? "#cf493a" : "#198574";
+              const screen = (points: [number, number][]) => points.flatMap(([x,y]) => [projection.x(x), projection.y(y)]);
+              return <Fragment key={id}>
+                <Rect x={projection.x(bounds.x)} y={projection.y(bounds.y + bounds.d)}
+                  width={bounds.w * projection.scale} height={bounds.d * projection.scale}
+                  fill={color} opacity={.18} listening={false} />
+                <Line points={screen(front)} stroke={color} strokeWidth={3} listening={false} />
+                {motion?.map((path, index) => <Line key={index} points={screen(path)} stroke={color} strokeWidth={2}
+                  dash={[4, 3]} listening={false} />)}
+              </Fragment>;
+            })}
             {items.map(item => <PlanFurniture key={item.id} piece={item} projection={projection}
-              active={item.id === selected} issue={Boolean(issue(item, items, room))} onSelect={() => { if (!saving) select(item); }}
+              active={item.id === selected} issue={placed(item) && Boolean(issue(item, items, room))} onSelect={() => { if (!saving) select(item); }}
               onMove={saving ? undefined : (x, y, event) => {
                 const original = box(item);
                 event.target.position({ x: projection.x(original.x), y: projection.y(original.y + original.d) });

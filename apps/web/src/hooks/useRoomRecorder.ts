@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { applyCameraZoom, discoverCameraViews, openRoomCamera } from "./roomCamera";
+import { cropCameraStream } from "./cropCameraStream";
+import { applyCameraZoom, discoverCameraViews, openRoomCamera, WIDE_CAMERA_ZOOM } from "./roomCamera";
 import type { CameraSelection, CameraView, CameraZoom } from "./roomCamera";
 
 export type RecorderState = "idle" | "requesting" | "recording" | "stopped" | "error";
@@ -27,9 +28,11 @@ export function useRoomRecorder() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [recordedDuration, setRecordedDuration] = useState<number>();
   const [camera, setCamera] = useState<CameraSelection | null>(null);
 
   const streamRef = useRef<MediaStream | null>(null);
+  const cropRef = useRef<Awaited<ReturnType<typeof cropCameraStream>> | undefined>(undefined);
   const cameraRequest = useRef<AbortController | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -38,6 +41,8 @@ export function useRoomRecorder() {
   const previewUrlRef = useRef<string | null>(null);
 
   const stopTracks = useCallback(() => {
+    cropRef.current?.stop();
+    cropRef.current = undefined;
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
     if (liveVideoRef.current) {
@@ -51,6 +56,13 @@ export function useRoomRecorder() {
     stopTracks();
   }, [stopTracks]);
 
+  const closeCamera = useCallback(() => {
+    cancelCameraRequest();
+    setCamera(null);
+    setError(null);
+    setState("idle");
+  }, [cancelCameraRequest]);
+
   const clearPreview = useCallback(() => {
     if (previewUrlRef.current) {
       URL.revokeObjectURL(previewUrlRef.current);
@@ -58,13 +70,15 @@ export function useRoomRecorder() {
     }
     setPreviewUrl(null);
     setRecordedBlob(null);
+    setRecordedDuration(undefined);
     setElapsedSec(0);
   }, []);
 
   const attachLivePreview = useCallback((video: HTMLVideoElement | null) => {
     liveVideoRef.current = video;
-    if (video && video.srcObject !== streamRef.current) {
-      video.srcObject = streamRef.current;
+    const stream = cropRef.current?.stream ?? streamRef.current;
+    if (video && video.srcObject !== stream) {
+      video.srcObject = stream;
     }
   }, []);
 
@@ -77,18 +91,32 @@ export function useRoomRecorder() {
       return;
     }
     streamRef.current = stream;
-    const video = liveVideoRef.current;
-    if (video) {
-      video.srcObject = stream;
-      void video.play().catch(() => undefined);
-    }
     return stream.getVideoTracks()[0];
   }, [stopTracks]);
 
-  const changeCamera = useCallback(async (zoom?: CameraZoom) => {
+  const showCamera = useCallback(async (view: CameraView, signal: AbortSignal) => {
+    const raw = streamRef.current;
+    if (!raw || signal.aborted) return;
+    const crop = view.crop ? await cropCameraStream(raw, view.crop, signal) : undefined;
+    if (signal.aborted) {
+      crop?.stop();
+      return;
+    }
+    cropRef.current?.stop();
+    cropRef.current = crop;
+    const video = liveVideoRef.current;
+    if (video) {
+      video.srcObject = crop?.stream ?? raw;
+      void video.play().catch(() => undefined);
+    }
+  }, []);
+
+  const changeCamera = useCallback(async (selection?: CameraZoom | string) => {
     if (cameraRequest.current || recorderRef.current?.state === "recording") return;
-    if (zoom !== undefined && zoom === camera?.active) return;
-    const target = zoom === undefined ? {} : camera?.views[zoom];
+    const zoom = typeof selection === "number" ? selection : undefined;
+    const deviceId = typeof selection === "string" ? selection : undefined;
+    if ((zoom !== undefined && zoom === camera?.active) || (deviceId && deviceId === camera?.sourceId)) return;
+    const target = zoom === undefined ? { deviceId } : camera?.views[zoom];
     if (!target || !navigator.mediaDevices?.getUserMedia) return;
 
     const previous = camera?.views[camera.active];
@@ -102,24 +130,39 @@ export function useRoomRecorder() {
     try {
       const useCurrentTrack = previousTrack?.readyState === "live" &&
         target.zoom !== undefined && target.deviceId === previous?.deviceId;
-      const track = useCurrentTrack ? previousTrack : await switchStream(target, signal);
+      let track = useCurrentTrack ? previousTrack : await switchStream(target, signal);
       if (signal.aborted) return;
       if (!track) throw new Error("No camera video track was available.");
-      if (target.zoom !== undefined) await applyCameraZoom(track, target.zoom);
-      const selection = camera && zoom !== undefined ? { ...camera, active: zoom } : await discoverCameraViews(track);
+      const next = camera && zoom !== undefined ? { ...camera, active: zoom } : await discoverCameraViews(track);
       if (signal.aborted) return;
-      setCamera(selection);
+      const view = next.views[next.active] ?? target;
+      if (zoom === undefined && view.deviceId && view.deviceId !== track.getSettings().deviceId) {
+        track = await switchStream(view, signal);
+        if (signal.aborted) return;
+        if (!track) throw new Error("No camera video track was available.");
+      }
+      if (view.zoom !== undefined && (zoom !== undefined || next.active === WIDE_CAMERA_ZOOM)) {
+        await applyCameraZoom(track, view.zoom);
+      }
+      if (signal.aborted) return;
+      await showCamera(view, signal);
+      if (signal.aborted) return;
+      setCamera({ ...next, sourceId: track.getSettings().deviceId || view.deviceId || next.sourceId });
       setState("idle");
     } catch (error) {
       if (signal.aborted) return;
-      if (zoom !== undefined && previous) {
+      if (selection !== undefined && previous) {
         try {
           const track = previousTrack?.readyState === "live" ? previousTrack : await switchStream(previous, signal);
           if (signal.aborted) return;
           if (!track) throw new Error("No camera video track was available.");
           if (previous.zoom !== undefined) await applyCameraZoom(track, previous.zoom);
           if (signal.aborted) return;
-          setError(`Could not switch to ${zoom}×. Use the current view or open your device camera.`);
+          await showCamera(previous, signal);
+          if (signal.aborted) return;
+          setError(zoom !== undefined
+            ? `Could not switch to ${zoom}×. Use the current view or open your device camera.`
+            : "Could not open that camera. The previous camera is active.");
           setState("idle");
           return;
         } catch {
@@ -133,7 +176,7 @@ export function useRoomRecorder() {
     } finally {
       if (cameraRequest.current === request) cameraRequest.current = null;
     }
-  }, [camera, stopTracks, switchStream]);
+  }, [camera, showCamera, stopTracks, switchStream]);
 
   const stopRecordingInternal = useCallback(() => {
     if (timerRef.current) {
@@ -148,7 +191,8 @@ export function useRoomRecorder() {
 
   const startRecording = useCallback(() => {
     if (cameraRequest.current) return;
-    if (!streamRef.current) {
+    const stream = cropRef.current?.stream ?? streamRef.current;
+    if (!stream) {
       setError("Start the camera first.");
       return;
     }
@@ -158,15 +202,16 @@ export function useRoomRecorder() {
     let recorder: MediaRecorder;
     try {
       recorder = mime
-        ? new MediaRecorder(streamRef.current, { mimeType: mime })
-        : new MediaRecorder(streamRef.current);
+        ? new MediaRecorder(stream, { mimeType: mime })
+        : new MediaRecorder(stream);
     } catch {
-      recorder = new MediaRecorder(streamRef.current);
+      recorder = new MediaRecorder(stream);
     }
     recorderRef.current = recorder;
     recorder.ondataavailable = (ev) => {
       if (ev.data.size > 0) chunksRef.current.push(ev.data);
     };
+    const startedAt = performance.now();
     recorder.onstop = () => {
       if (recorderRef.current !== recorder) return;
       recorderRef.current = null;
@@ -176,6 +221,7 @@ export function useRoomRecorder() {
       previewUrlRef.current = url;
       setPreviewUrl(url);
       setRecordedBlob(blob);
+      setRecordedDuration(Math.min(MAX_DURATION_SEC, (performance.now() - startedAt) / 1000));
       setState("stopped");
       stopTracks();
     };
@@ -222,22 +268,26 @@ export function useRoomRecorder() {
     previewUrl,
     recordedBlob,
     elapsedSec,
+    recordedDuration,
     maxDurationSec: MAX_DURATION_SEC,
     camera,
     changeCamera,
+    closeCamera,
     startRecording,
     stopRecording,
     resetRecording,
     attachLivePreview,
-    setPreviewFromFile: (file: File) => {
+    setVideoPreview: (input: File | string) => {
       cancelCameraRequest();
       setCamera(null);
       setError(null);
       clearPreview();
-      const url = URL.createObjectURL(file);
-      previewUrlRef.current = url;
+      const url = typeof input === "string" ? input : URL.createObjectURL(input);
+      if (typeof input !== "string") {
+        previewUrlRef.current = url;
+        setRecordedBlob(input);
+      }
       setPreviewUrl(url);
-      setRecordedBlob(file);
       setState("stopped");
     },
   };

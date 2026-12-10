@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { createRoom } from "../api";
 import type { RoomCapture } from "../api";
 import DraftPlan, { sampleRoom } from "../components/DraftPlan";
+import type { ScanSize } from "../components/scanGeometry";
 
 type Opening = { enabled: boolean; wall: string; center: number; span: number };
 const walls = ["south", "north", "west", "east"];
@@ -40,11 +41,11 @@ export default function RoomSetupPage() {
   const [params] = useSearchParams();
   const homeId = params.get("home");
   const slotId = params.get("slot");
-  const capture = (location.state as { capture?: RoomCapture } | null)?.capture;
+  const { capture, dimensions } = (location.state as { capture?: RoomCapture; dimensions?: ScanSize } | null) ?? {};
   const [name, setName] = useState(params.get("name") || "");
-  const [height, setHeight] = useState(capture ? 0 : 2.6);
-  const [length, setLength] = useState(capture ? 0 : sampleRoom.length_m);
-  const [width, setWidth] = useState(capture ? 0 : sampleRoom.width_m);
+  const [height, setHeight] = useState(dimensions?.height ?? (capture ? 0 : 2.6));
+  const [length, setLength] = useState(dimensions?.length ?? (capture ? 0 : sampleRoom.length_m));
+  const [width, setWidth] = useState(dimensions?.width ?? (capture ? 0 : sampleRoom.width_m));
   const [door, setDoor] = useState<Opening>({ enabled: !capture, wall: "south", center: 1, span: .9 });
   const [window, setWindow] = useState<Opening>({ enabled: !capture, wall: "north", center: 2.1, span: 1.2 });
   const [error, setError] = useState("");
@@ -69,12 +70,20 @@ export default function RoomSetupPage() {
       const [center_x, center_y] = position(opening);
       return opening.enabled ? [{ wall: opening.wall, center_x, center_y, width: opening.span }] : [];
     };
+    const furniture = capture?.furniture?.map(item => {
+      if (!dimensions || item.x_m === null || item.y_m === null) return item;
+      const [w, d] = item.rotation_deg === 90 ? [item.depth_m, item.width_m] : [item.width_m, item.depth_m];
+      if (w > length || d > width) return { ...item, x_m: null, y_m: null };
+      const x = (item.x_m + w / 2) * length / dimensions.length - w / 2;
+      const y = (item.y_m + d / 2) * width / dimensions.width - d / 2;
+      return { ...item, x_m: Math.max(0, Math.min(length - w, x)), y_m: Math.max(0, Math.min(width - d, y)) };
+    });
     setSubmitting(true);
     try {
       const room = await createRoom({ name: name.trim() || "My room", length_m: length, width_m: width,
         doors: payload(door), windows: payload(window),
         home_id: homeId ?? undefined, slot_id: slotId ?? undefined,
-        capture: capture ? { ...capture, height_m: height } : undefined });
+        capture: capture ? { ...capture, height_m: height, furniture } : undefined });
       navigate("/room/" + room.id + (capture ? "/3d" : "/furniture"));
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not create the room.");
@@ -89,7 +98,7 @@ export default function RoomSetupPage() {
   return <div className="page">
     <Link to={homeId ? "/home/" + homeId : "/"} className="back-link">{homeId ? "Back to home project" : "All rooms"}</Link>
     <div className="title-block"><h1>{capture ? "Measure your captured room" : "Draw your room"}</h1>
-      <p>{capture ? "Enter the real dimensions and mark any openings to scale your video surfaces." :
+      <p>{dimensions ? "Review the room dimensions and add any door or window openings." : capture ? "Enter the real dimensions and mark any openings to scale your video surfaces." :
         "Enter the wall lengths and mark the openings before adding furniture."}</p>
       {!capture && <Link className="text-link" to={"/scan" + location.search}>Start from a room video instead</Link>}
     </div>

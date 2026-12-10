@@ -2,6 +2,7 @@
 
 from collections import deque
 from dataclasses import dataclass
+from functools import lru_cache
 from heapq import heappop, heappush
 from math import ceil, floor, isfinite
 
@@ -87,6 +88,33 @@ def access_zone(item, pose, depth):
     return Box(x + a, y + b, x + c, y + e)
 
 
+def opening_zone(item, pose):
+    kind = item.get("type")
+    if kind == "wardrobe":
+        depth = max(.35, item["width_m"] / 2)
+    elif kind in ("drawer", "dresser"):
+        depth = max(.30, item["depth_m"])
+    else:
+        return None
+    return access_zone(item, pose, depth)
+
+
+def room_door_zone(room, wall, start, end):
+    depth = end - start
+    if wall == "south":
+        return Box(start, 0, end, min(depth, room.bottom))
+    if wall == "north":
+        return Box(start, max(0, room.bottom - depth), end, room.bottom)
+    if wall == "west":
+        return Box(0, start, min(depth, room.right), end)
+    return Box(max(0, room.right - depth), start, room.right, end)
+
+
+def placement_conflicts(box, opening, other_box, other_opening):
+    return (box.overlaps(other_box) or (opening is not None and opening.overlaps(other_box))
+            or (other_opening is not None and other_opening.overlaps(box)))
+
+
 class SpatialModel:
     def __init__(self, room, items, clearance=.60, zone_depths=None, fixed=()):
         length, width = room["length_m"], room["width_m"]
@@ -126,7 +154,7 @@ class SpatialModel:
                 if not isfinite(half) or not isfinite(t) or end - start <= EPS:
                     raise ValueError("Door opening must intersect its specified wall")
                 openings.append((start, end))
-                self.doors.append((door["id"], wall, start, end, self.wall_box(wall, start, end, .8)))
+                self.doors.append((door["id"], wall, start, end, room_door_zone(self.room, wall, start, end)))
             cursor = 0
             for start, end in sorted(openings):
                 if cursor < start:
@@ -146,11 +174,17 @@ class SpatialModel:
         self.areas = [(b.right - b.x) * (b.bottom - b.y) for b in self.cells]
         self.points = [((b.x + b.right) / 2, (b.y + b.bottom) / 2) for b in self.cells]
         self.neighbors = []
+        self.rasterize = lru_cache(maxsize=128)(self._rasterize)
         for k in range(len(self.cells)):
             row, col = divmod(k, self.cols)
-            self.neighbors.append([j for j, valid in (
-                (k - 1, col > 0), (k + 1, col + 1 < self.cols),
-                (k - self.cols, row > 0), (k + self.cols, row + 1 < self.rows)) if valid])
+            x, y = self.points[k]
+            self.neighbors.append([
+                (j, abs(self.points[j][0] - x) + abs(self.points[j][1] - y))
+                for j, valid in (
+                    (k - 1, col > 0), (k + 1, col + 1 < self.cols),
+                    (k - self.cols, row > 0), (k + self.cols, row + 1 < self.rows)
+                ) if valid
+            ])
         self.base = bytearray(len(self.cells))
         for wall in self.walls:
             self.mark(self.base, wall, solid=False)
@@ -177,12 +211,14 @@ class SpatialModel:
             self.entrances.append((door_id, seeds))
 
         self.fixed_boxes = []
+        self.fixed_openings = []
         for pose in self.fixed:
             item = self.items[pose["furniture_id"]]
             box = footprint(item, pose)
             if not self.can_place(item, pose, self.fixed_boxes, box):
                 raise ValueError(f"Fixed furniture has an invalid placement: {item['name']}")
             self.fixed_boxes.append(box)
+            self.fixed_openings.append(opening_zone(item, pose))
 
     def wall_box(self, wall, start, end, depth=0):
         if wall == "south":
@@ -208,13 +244,43 @@ class SpatialModel:
             elif not mask[j] and cell.distance2(box) < limit:
                 mask[j] = 2
 
+    def _rasterize(self, box):
+        solid, clearance = [], []
+        limit = self.radius ** 2 - EPS
+        for j in self.indices(box, self.radius):
+            cell = self.cells[j]
+            if cell.overlaps(box):
+                solid.append(j)
+            elif cell.distance2(box) < limit:
+                clearance.append(j)
+        return solid, clearance
+
+    def mark_furniture(self, mask, box):
+        # Refined layouts commonly reuse most poses. Avoid caching large walls
+        # or large furniture footprints to keep per-search memory bounded.
+        area = (box.right - box.x + self.clearance) * (box.bottom - box.y + self.clearance)
+        if area > 6:
+            self.mark(mask, box)
+            return
+        solid, clearance = self.rasterize(box)
+        for j in solid:
+            mask[j] = 3
+        for j in clearance:
+            if not mask[j]:
+                mask[j] = 2
+
     def can_place(self, item, pose, occupied, box=None):
         if pose["rotation_deg"] not in rotations(item):
             return False
         box = box or footprint(item, pose)
-        return (box.inside(self.room) and all(not box.overlaps(o) for o in occupied)
-                and all(not box.overlaps(o) for o in self.obstacles)
-                and all(not box.overlaps(door[4]) for door in self.doors))
+        opening = opening_zone(item, pose)
+        obstacles = (*occupied, *self.obstacles, *(door[4] for door in self.doors))
+        if not box.inside(self.room) or any(box.overlaps(o) for o in obstacles):
+            return False
+        if any(zone is not None and zone.overlaps(box) for zone in self.fixed_openings):
+            return False
+        return opening is None or (opening.inside(self.room) and
+                                   all(not opening.overlaps(o) for o in obstacles))
 
     def is_valid(self, placements):
         ids = [pose["furniture_id"] for pose in placements]
@@ -223,12 +289,17 @@ class SpatialModel:
         by_id = {pose["furniture_id"]: pose for pose in placements}
         if any(by_id[p["furniture_id"]] != p for p in self.fixed):
             return False
-        occupied = []
+        checked = []
         for pose in placements:
+            if pose["furniture_id"] in self.fixed_ids:
+                continue
             item = self.items[pose["furniture_id"]]
-            if not self.can_place(item, pose, occupied):
+            box = footprint(item, pose)
+            opening = opening_zone(item, pose)
+            if (not self.can_place(item, pose, self.fixed_boxes, box) or
+                    any(placement_conflicts(box, opening, *other) for other in checked)):
                 return False
-            occupied.append(footprint(item, pose))
+            checked.append((box, opening))
         return True
 
     def evaluate(self, placements, weights, preferences, profile="student", details=False):
@@ -236,7 +307,7 @@ class SpatialModel:
                 for p in placements]
         mask = self.base[:]
         for _, _, box in geom:
-            self.mark(mask, box)
+            self.mark_furniture(mask, box)
 
         # Multi-source shortest paths on an orthogonal grid. Partial edge cells
         # and entrance offsets have unequal lengths, so use Dijkstra.
@@ -264,12 +335,10 @@ class SpatialModel:
                 continue
             reachable_area += self.areas[j]
             mask[j] = 1
-            x, y = self.points[j]
-            for k in self.neighbors[j]:
+            for k, step in self.neighbors[j]:
                 if mask[k]:
                     continue
-                cx, cy = self.points[k]
-                candidate = dist + abs(cx - x) + abs(cy - y)
+                candidate = dist + step
                 if candidate + EPS < distances[k]:
                     distances[k], prev[k] = candidate, j
                     heappush(queue, (candidate, k))
@@ -281,7 +350,7 @@ class SpatialModel:
             point_reachable = {j for j in self.opening_cells if mask[j] != 3}
             pending = deque(sorted(point_reachable))
             while pending:
-                for j in self.neighbors[pending.popleft()]:
+                for j, _ in self.neighbors[pending.popleft()]:
                     if mask[j] != 3 and j not in point_reachable:
                         point_reachable.add(j)
                         pending.append(j)

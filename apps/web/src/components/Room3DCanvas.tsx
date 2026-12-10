@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { buildRoomEnvelope } from "./roomEnvelope";
 import type { RoomEnvelope } from "./roomEnvelope";
+import type { OpeningOutline } from "./openingClearance";
 import type { Surface } from "../api";
 import { OBJExporter } from "three/examples/jsm/exporters/OBJExporter.js";
 
@@ -30,6 +31,7 @@ export interface Room3DProps {
   doors?: { wall: string; center: [number, number]; width: number; height?: number }[];
   windows?: { wall: string; center: [number, number]; width: number; height?: number }[];
   furniture: Furniture3DItem[];
+  openings?: OpeningOutline[];
   envelope?: RoomEnvelope;
   viewSurface?: Surface;
   renderMode: RenderMode;
@@ -146,6 +148,7 @@ export const Room3DCanvas = forwardRef<Room3DCanvasRef, Room3DProps>(
       windows = [{ wall: "north", center: [2.1, width_m], width: 1.2, height: 1.2 }],
       furniture,
       envelope,
+      openings,
       viewSurface,
       renderMode,
       cameraPreset,
@@ -873,6 +876,38 @@ export const Room3DCanvas = forwardRef<Room3DCanvasRef, Room3DProps>(
       controls.update();
     }, [cameraPreset, viewSurface, length_m, width_m, height_m, lightMode, cutaway, envelope]);
 
+    useEffect(() => {
+      const scene = sceneRef.current;
+      if (!scene || !openings?.length) return;
+      const group = new THREE.Group();
+      group.name = "opening_clearance";
+      const clear = new THREE.LineBasicMaterial({ color: 0x008e79, depthTest: false });
+      const blocked = new THREE.LineBasicMaterial({ color: 0xc93629, depthTest: false });
+      for (const opening of openings) {
+        const { x, y, w, d } = opening.bounds;
+        const points: [number, number][] = [[x,y], [x+w,y], [x+w,y+d], [x,y+d], [x,y]];
+        const floorLine = (line: [number, number][]) => line.map(([x,y]) =>
+          new THREE.Vector3(x-length_m/2, .025, y-width_m/2));
+        const [left, right] = floorLine(opening.front);
+        const height = furniture.find(item => item.id === opening.id)?.h ?? Math.min(2.1, height_m);
+        const front = [left, left.clone().setY(height), right.clone().setY(height), right];
+        const lines = [[points, ...(opening.motion ?? [])].map(floorLine), [front]].flat();
+        for (const points of lines) {
+          const geometry = new THREE.BufferGeometry().setFromPoints(points);
+          const line = new THREE.Line(geometry, opening.blockers.length ? blocked : clear);
+          line.renderOrder = 5;
+          group.add(line);
+        }
+      }
+      scene.add(group);
+      return () => {
+        scene.remove(group);
+        group.traverse(object => { if (object instanceof THREE.Line) object.geometry.dispose(); });
+        clear.dispose();
+        blocked.dispose();
+      };
+    }, [openings, furniture, length_m, width_m, height_m, lightMode, cutaway, envelope]);
+
     // ── Update Furniture Models ───────────────────────────────────────
     useEffect(() => {
       const scene = sceneRef.current;
@@ -1006,27 +1041,6 @@ function buildFurnitureMeshGroup(item: Furniture3DItem): THREE.Group {
     pillow2.rotation.x = -0.15;
     grp.add(pillow2);
 
-    // Side nightstands with glowing brass lamps
-    [-w / 2 - 0.25, w / 2 + 0.25].forEach((nx) => {
-      const stand = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.45, 0.38), woodMat);
-      stand.position.set(nx, 0.225, d / 2 - 0.25);
-      grp.add(stand);
-
-      // Lamp base & shade
-      const lampBase = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.06, 0.08, 0.04),
-        new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.8 })
-      );
-      lampBase.position.set(nx, 0.47, d / 2 - 0.25);
-      grp.add(lampBase);
-
-      const lampShade = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.08, 0.12, 0.18, 16),
-        new THREE.MeshStandardMaterial({ color: 0xffedd5, roughness: 0.3, emissive: 0xfef08a, emissiveIntensity: 0.4 })
-      );
-      lampShade.position.set(nx, 0.6, d / 2 - 0.25);
-      grp.add(lampShade);
-    });
   } else if (item.type === "wardrobe") {
     // ── High-Fidelity Modern Wardrobe ──
     const wardMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.45 });
@@ -1060,6 +1074,21 @@ function buildFurnitureMeshGroup(item: Furniture3DItem): THREE.Group {
     const topTrim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, 0.05, d + 0.04), wardMat);
     topTrim.position.y = h + 0.025;
     grp.add(topTrim);
+  } else if (item.type === "drawer" || item.type === "dresser") {
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x98653f });
+    const frontMat = new THREE.MeshStandardMaterial({ color: 0xce9766 });
+    const handleMat = new THREE.MeshStandardMaterial({ color: 0x302a25 });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bodyMat);
+    body.position.y = h/2;
+    grp.add(body);
+    for (let i=0; i<3; i++) {
+      const y = (i+.5)*h/3;
+      const front = new THREE.Mesh(new THREE.BoxGeometry(w*.96,h*.30,.025),frontMat);
+      front.position.set(0,y,d/2);
+      const pull = new THREE.Mesh(new THREE.BoxGeometry(w*.29,.02,.026),handleMat);
+      pull.position.set(0,y,d/2+.023);
+      grp.add(front,pull);
+    }
   } else if (item.type === "desk") {
     // ── Executive Study Desk & Task Chair ──
     const woodTopMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35 });
@@ -1122,36 +1151,34 @@ function buildFurnitureMeshGroup(item: Furniture3DItem): THREE.Group {
     kbd.position.set(-0.05, h + 0.03, 0.05);
     grp.add(kbd);
 
-    // Modern Swivel Task Chair (positioned in front of desk)
-    const chairGroup = new THREE.Group();
-    chairGroup.position.set(0, 0, d / 2 + 0.32);
-
-    // Seat cushion
-    const seat = new THREE.Mesh(
-      new THREE.BoxGeometry(0.44, 0.08, 0.44),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
-    );
-    seat.position.y = 0.48;
-    chairGroup.add(seat);
-
-    // Mesh Backrest
-    const back = new THREE.Mesh(
-      new THREE.BoxGeometry(0.42, 0.46, 0.04),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 })
-    );
-    back.position.set(0, 0.75, 0.2);
-    chairGroup.add(back);
-
-    // Pneumatic cylinder & star base
-    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.44), metalMat);
-    cyl.position.y = 0.22;
-    chairGroup.add(cyl);
-
-    const baseStar = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.02, 5), metalMat);
-    baseStar.position.y = 0.04;
-    chairGroup.add(baseStar);
-
-    grp.add(chairGroup);
+  } else if (["table", "chair", "shelf", "sofa"].includes(item.type)) {
+    const add = (width: number, height: number, depth: number, x: number, y: number, z: number, color: number) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth),
+        new THREE.MeshStandardMaterial({ color }));
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      grp.add(mesh);
+    };
+    const wood = 0x986747, frame = 0x47352a, cloth = 0x567f7a;
+    if (item.type === "shelf") {
+      const board = Math.min(w * .1, .035);
+      for (const side of [-1, 1]) add(board,h,d,side*(w-board)/2,h/2,0,frame);
+      for (let i=0;i<5;i++) add(w,Math.min(h*.05,.035),d,0,h*.94*(i+.1)/4.1,0,wood);
+      add(w,h,d*.08,0,h/2,-d*.46,frame);
+    } else if (item.type === "sofa") {
+      add(w,h*.46,d,0,h*.23,0,cloth);
+      add(w,h*.61,d*.23,0,h*.695,-d*.385,cloth);
+      for (const side of [-1,1]) add(w*.11,h*.26,d,side*w*.445,h*.585,0,cloth);
+      for (const side of [-1,1]) add(w*.365,h*.10,d*.71,side*w*.19,h*.49,d*.105,0x739591);
+    } else {
+      const table = item.type === "table";
+      const top = table ? h : h*.55;
+      const leg = Math.min(w*.08,d*.08,.05);
+      add(w,top*.10,d,0,top*.95,0,wood);
+      for (const x of [-1,1]) for (const z of [-1,1])
+        add(leg,top*.90,leg,x*(w/2-leg),top*.45,z*(d/2-leg),frame);
+      if (!table) add(w,h-top,d*.12,0,(h+top)/2,-d*.44,wood);
+    }
   } else {
     // Default furniture box with bevel styling
     const genericMat = new THREE.MeshStandardMaterial({ color: 0x6366f1, roughness: 0.4 });

@@ -49,8 +49,10 @@ def run_case(name, room, items, algorithm, seed, budget):
     result = optimize(room, items, {"keep_walkway": True},
                       algorithm=algorithm, seed=seed, budget=budget)
     best = next(iter(result["layouts"]), None)
-    if best and not SpatialModel(room, items).is_valid(best["placements"]):
-        raise RuntimeError(f"Invalid result for {name}/{algorithm}/{seed}")
+    if best:
+        model = SpatialModel(room, items)
+        if any(not model.is_valid(layout["placements"]) for layout in result["layouts"]):
+            raise RuntimeError(f"Invalid result for {name}/{algorithm}/{seed}")
     metrics = best["analysis"] if best else {}
     objectives = metrics.get("objectives", {})
     return {

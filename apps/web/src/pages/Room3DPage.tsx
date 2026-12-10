@@ -4,6 +4,7 @@ import { getGoldenRoomSpec, getRoom, getSurfaceUrl, listFurniture } from "../api
 import type { Furniture, GoldenRoomSpec, Room, Surface } from "../api";
 import { Room3DCanvas } from "../components/Room3DCanvas";
 import type { CameraPreset, Furniture3DItem, LightMode, RenderMode, Room3DCanvasRef } from "../components/Room3DCanvas";
+import { describeOpenings } from "../components/openingClearance";
 import RoomHeader from "../components/RoomHeader";
 
 const SAMPLE_LAYOUTS = [
@@ -22,6 +23,7 @@ export default function Room3DPage() {
   const [mode, setMode] = useState<RenderMode>("twin");
   const [light, setLight] = useState<LightMode>("day");
   const [cutaway, setCutaway] = useState(true);
+  const [showOpenings, setShowOpenings] = useState(true);
   const [viewSurface, setViewSurface] = useState<Surface>();
   const [layout, setLayout] = useState("balanced");
   const [selected, setSelected] = useState<Furniture3DItem | null>(null);
@@ -40,8 +42,10 @@ export default function Room3DPage() {
         if (active) {
           setRoom(data);
           setFurniture(items);
-          setViewSurface(data.captured_surfaces?.find(face => face !== "floor"));
-          setCutaway(!data.captured_surfaces?.length);
+          const capturedWalls = data.captured_surfaces?.filter(face => face !== "floor") ?? [];
+          const focus = capturedWalls.length === 1 ? capturedWalls[0] : undefined;
+          setViewSurface(focus);
+          setCutaway(!focus);
         }
       }).catch(failed);
     return () => { active = false; };
@@ -68,6 +72,13 @@ export default function Room3DPage() {
       { id: "desk", name: "Desk", type: "desk", x: .2, y: 2.6, w: 1.2, d: .6, h: .75, rot: 0 },
     ] : (arrangement?.furniture ?? []).map((item, index) => ({ ...item, id: item.type + "-" + index }));
 
+  const openings = length && width && showOpenings
+    ? describeOpenings({ length_m: length, width_m: width, doors: (sample ? spec?.doors : room?.doors) ?? [],
+        obstacles: room?.obstacles }, activeItems)
+    : [];
+  const blockedOpenings = openings.filter(o => o.blockers.length);
+  const unplaced = !sample ? furniture.filter(item => item.x_m === null || item.y_m === null) : [];
+
   function snapshot() {
     const image = canvas.current?.takeSnapshot();
     if (!image) return;
@@ -80,7 +91,7 @@ export default function Room3DPage() {
 
   return <div className="page">
     {sample ? <header className="title-block"><Link className="back-link" to="/">All rooms</Link>
-      <h1>Sample bedroom</h1><p>Explore three model arrangements and see the room from different angles.</p>
+      <h1>Sample bedroom</h1><p>Explore different furniture arrangements and see the room from different angles.</p>
     </header> : <RoomHeader room={room} />}
     {error && <p role="alert" className="error">{error}</p>}
     {length && width ? <div className="studio-grid studio-grid--canvas">
@@ -99,7 +110,8 @@ export default function Room3DPage() {
           <label>Camera<select value={viewSurface ?? camera} onChange={e => {
             const face = room?.captured_surfaces?.find(value => value === e.target.value);
             setViewSurface(face);
-            if (!face) setCamera(e.target.value as CameraPreset);
+            if (face) setCutaway(false);
+            else setCamera(e.target.value as CameraPreset);
           }}>
             <option value="dollhouse">Dollhouse</option><option value="walkthrough">Eye level</option>
             <option value="topdown">Top down</option><option value="free">Free orbit</option>
@@ -109,11 +121,12 @@ export default function Room3DPage() {
             <option value="day">Daylight</option><option value="night">Night</option>
           </select></label>
           <label className="check-row"><input type="checkbox" checked={cutaway} onChange={e => setCutaway(e.target.checked)} />Cutaway</label>
+          <label className="check-row"><input type="checkbox" checked={showOpenings} onChange={e => setShowOpenings(e.target.checked)} />Opening clearance</label>
         </div>
         <div className="viewer-canvas">
           <Room3DCanvas ref={canvas} length_m={length} width_m={width} height_m={height}
             doors={sample ? spec?.doors : room?.doors} windows={sample ? spec?.windows : room?.windows}
-            furniture={activeItems} envelope={envelope} viewSurface={sample ? undefined : viewSurface}
+            furniture={activeItems} openings={openings} envelope={envelope} viewSurface={sample ? undefined : viewSurface}
             renderMode={sample ? mode : "twin"} cameraPreset={camera}
             lightMode={light} cutaway={cutaway} selectedId={selected?.id ?? null} onSelectFurniture={setSelected} />
           <p className="viewer-instructions">Drag to orbit · Scroll or pinch to zoom · Select a piece to inspect it</p>
@@ -132,6 +145,15 @@ export default function Room3DPage() {
           {activeItems.map(item => <li key={item.id}><button className="selection-button" aria-pressed={selected?.id === item.id}
             onClick={() => setSelected(item)}><strong>{item.name}</strong><span>{item.w} × {item.d} m</span></button></li>)}
         </ul> : <p className="panel-note">Place furniture on the floor plan or apply an optimized layout to see it here.</p>}
+        {unplaced.length > 0 && room && <p className="panel-note">
+          Needs placement: {unplaced.map(item => item.name).join(", ")}. <Link to={"/room/" + room.id + "/plan"}>Open floor plan</Link>
+        </p>}
+        {openings.length > 0 && <div className="panel-padded inspector-detail">
+          <h3>Opening clearance</h3>
+          <p>Solid lines mark opening edges. Red outlines show blocked space.</p>
+          {blockedOpenings.length ? <ul>{blockedOpenings.map(o => <li key={o.id}>{o.label}: {o.blockers.join(", ")}</li>)}</ul>
+            : <p role="status">Opening space is clear.</p>}
+        </div>}
         {selected && <div className="panel-padded inspector-detail">
           <h3>{selected.name}</h3>
           <dl className="viewer-values">

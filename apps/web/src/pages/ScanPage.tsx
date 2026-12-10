@@ -3,13 +3,22 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { getRoom, saveRoomCapture } from "../api";
 import type { RoomCapture, Surface } from "../api";
 import { extractSurface } from "../components/projectSurface";
+import AutomaticRoomScan from "../components/AutomaticRoomScan";
+import type { ScanSize } from "../components/scanGeometry";
 import type { FramePoint } from "../components/projectSurface";
+import { WIDE_CAMERA_ZOOM } from "../hooks/roomCamera";
 import { useRoomRecorder } from "../hooks/useRoomRecorder";
 
 const surfaces: Record<Surface, string> = {
   floor: "Floor", north: "North wall", east: "East wall", south: "South wall", west: "West wall",
 };
 const cornerNames = ["top left", "top right", "bottom right", "bottom left"] as const;
+const sampleVideo = {
+  url: import.meta.env.BASE_URL + "assets/spacecraft-bedroom-sample.mp4",
+  size: { length: 4.5, width: 4, height: 2.6 },
+  bytes: 5_852_648,
+  name: /^spacecraft-bedroom-sample(?: \(\d+\))?\.mp4$/i,
+};
 
 export default function ScanPage() {
   const navigate = useNavigate();
@@ -22,7 +31,9 @@ export default function ScanPage() {
   const nativeCamera = useRef<HTMLInputElement>(null);
   const frame = useRef<HTMLCanvasElement | null>(null);
   const recording = useRoomRecorder();
-  const { state, error, camera, previewUrl, elapsedSec, maxDurationSec, attachLivePreview } = recording;
+  const { state, error, camera, previewUrl, elapsedSec, recordedDuration, maxDurationSec, attachLivePreview } = recording;
+  const [usingSample, setUsingSample] = useState(false);
+  const [legacySample, setLegacySample] = useState(false);
   const [startedCamera, setStartedCamera] = useState(false);
   const [selected, setSelected] = useState<Surface>("floor");
   const [still, setStill] = useState("");
@@ -30,6 +41,7 @@ export default function ScanPage() {
   const [images, setImages] = useState<RoomCapture["surfaces"]>({});
   const [roomName, setRoomName] = useState(params.get("name") || "");
   const [height, setHeight] = useState(2.6);
+  const [existingSize, setExistingSize] = useState<ScanSize>();
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -41,18 +53,28 @@ export default function ScanPage() {
       if (active) {
         setRoomName(room.name);
         setHeight(room.height_m || 2.6);
+        setExistingSize({ length: room.length_m, width: room.width_m, height: room.height_m || 2.6 });
       }
     }).catch(reason => { if (active) setMessage(reason.message); });
     return () => { active = false; };
   }, [roomId]);
 
-  function chooseVideo(file?: File) {
-    if (!file) return;
+  function openDeviceCamera() {
+    recording.closeCamera();
+    setStartedCamera(false);
+    nativeCamera.current?.click();
+  }
+
+  function chooseVideo(input?: File | string) {
+    if (!input) return;
+    setUsingSample(typeof input === "string" || (input.size === sampleVideo.bytes && sampleVideo.name.test(input.name)));
+    setLegacySample(typeof input !== "string" && input.size === 4_823_564 &&
+      /^(?:spacecraft-furnished-room-sample|furnished-turn)(?: \(\d+\))?\.mp4$/i.test(input.name));
     setMessage("");
     setStill("");
     setPoints([]);
     frame.current = null;
-    recording.setPreviewFromFile(file);
+    recording.setVideoPreview(input);
   }
 
   function freezeFrame() {
@@ -86,43 +108,44 @@ export default function ScanPage() {
     }
   }
 
-  async function buildModel() {
-    if (!Object.keys(images).length || pending) return;
-    if (roomId && (!Number.isFinite(height) || height < 1.5 || height > 8)) {
+  async function saveModel(capture: RoomCapture, dimensions?: ScanSize) {
+    if (pending) return;
+    const draft = { ...capture, surfaces: { ...capture.surfaces, ...images } };
+    if (roomId && (!Number.isFinite(draft.height_m) || draft.height_m < 1.5 || draft.height_m > 8)) {
       setMessage("Enter a ceiling height between 1.5 and 8 metres.");
       return;
     }
-    const capture = { height_m: height, surfaces: images };
     if (!roomId) {
-      navigate("/room/new" + (params.size ? "?" + params.toString() : ""), { state: { capture } });
+      navigate("/room/new" + (params.size ? "?" + params.toString() : ""), { state: { capture: draft, dimensions } });
       return;
     }
     setPending(true);
     setMessage("");
     try {
-      await saveRoomCapture(roomId, capture);
+      await saveRoomCapture(roomId, draft);
       navigate("/room/" + roomId + "/3d");
     } catch (reason) {
-      setMessage(reason instanceof Error ? reason.message : "Could not save the surfaces.");
+      setMessage(reason instanceof Error ? reason.message : "Could not save the room scan.");
     } finally {
       setPending(false);
     }
   }
 
   const cameraOn = startedCamera && !previewUrl && state !== "error";
-  const wideUnavailable = camera && !camera.views[0.5];
+  const wideUnavailable = camera && !camera.views[WIDE_CAMERA_ZOOM];
   const savedCount = Object.keys(images).length;
   return <div className="page">
     <Link to={roomId ? "/room/" + roomId + "/3d" : homeId ? "/home/" + homeId : "/"} className="back-link">
       {roomId ? "Back to model" : homeId ? "Back to home project" : "All projects"}
     </Link>
     <header className="title-block"><h1>{roomName ? "Capture " + roomName : "Capture a room"}</h1>
-      <p>Record or upload a video, then mark the floor or walls you want to use in your 3D model.</p></header>
+      <p>Start near the middle of the room, facing one wall. Hold the phone at chest height and make one slow turn
+        all the way around with the floor and walls in view.</p></header>
     {(message || error) && <p className="error" role="alert">{message || error}</p>}
     <div className="scan-layout">
       <section className="panel drawing-panel">
         <header className="panel-heading">
-          <h2>{still ? "Mark the " + surfaces[selected].toLowerCase() : previewUrl ? "Choose a frame" : "Room video"}</h2>
+          <h2>{still ? "Mark the " + surfaces[selected].toLowerCase() : previewUrl ? "Room video preview" : "Room video"}</h2>
           {state === "recording" && <span className="measure">{elapsedSec}s / {maxDurationSec}s</span>}
         </header>
         <div className="scan-video-wrap">
@@ -148,37 +171,59 @@ export default function ScanPage() {
             <button className="btn btn-secondary" disabled={!points.length} onClick={() => setPoints(current => current.slice(0, -1))}>Undo corner</button>
             <button className="btn btn-ghost" onClick={() => { setStill(""); setPoints([]); setMessage(""); }}>Choose a different frame</button>
           </> : previewUrl ? <>
-            <button className="btn btn-primary" onClick={freezeFrame}>Use current frame</button>
+            <button className="btn btn-secondary" onClick={freezeFrame}>Use current frame</button>
             <button className="btn btn-secondary" onClick={() => gallery.current?.click()}>Change video</button>
           </> : state === "recording" ? <button className="btn btn-danger" onClick={recording.stopRecording}>Stop recording</button> : <>
-            {cameraOn && camera && <div className="segments camera-zoom" role="group" aria-label="Camera zoom">
-              {([0.5, 1] as const).map(zoom => <button type="button" key={zoom}
+            {cameraOn && camera && camera.sources.length > 1 && <label className="form-group camera-source">
+              Camera<select value={camera.sourceId ?? ""} disabled={state === "requesting"}
+                onChange={event => void recording.changeCamera(event.target.value)}>
+                {!camera.sourceId && <option value="" disabled>Current camera</option>}
+                {camera.sources.map(source => <option key={source.id} value={source.id}>{source.label}</option>)}
+              </select>
+            </label>}
+            {cameraOn && camera?.views[WIDE_CAMERA_ZOOM] && <div className="segments camera-zoom" role="group" aria-label="Camera zoom">
+              {([WIDE_CAMERA_ZOOM, 1] as const).map(zoom => <button type="button" key={zoom}
                 aria-pressed={camera.active === zoom} disabled={state === "requesting" || !camera.views[zoom]}
                 onClick={() => void recording.changeCamera(zoom)}>{zoom}×</button>)}
             </div>}
             {!cameraOn ? <button className="btn btn-primary" onClick={() => {
               if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-                nativeCamera.current?.click();
+                openDeviceCamera();
                 return;
               }
+              setUsingSample(false);
+              setLegacySample(false);
               setStartedCamera(true);
               void recording.changeCamera();
             }}>Use phone camera</button> :
               <button className="btn btn-primary" disabled={state === "requesting"} onClick={recording.startRecording}>Start recording</button>}
             <button className="btn btn-secondary" onClick={() => gallery.current?.click()}>Upload video</button>
-            {(error || (cameraOn && wideUnavailable)) && <button className="btn btn-ghost" onClick={() => nativeCamera.current?.click()}>Open device camera</button>}
+            {(error || (cameraOn && wideUnavailable)) && <button className="btn btn-ghost" onClick={openDeviceCamera}>Open device camera</button>}
           </>}
+          {!roomId && !cameraOn && !still && !usingSample && savedCount === 0 &&
+            <button className="btn btn-secondary" onClick={() => chooseVideo(sampleVideo.url)}>Try sample video</button>}
           <input ref={gallery} aria-label="Upload a room video" type="file" accept="video/*" hidden
             onChange={e => { chooseVideo(e.target.files?.[0]); e.target.value = ""; }} />
           <input ref={nativeCamera} aria-label="Record with the device camera" type="file" accept="video/*" capture="environment" hidden
             onChange={e => { chooseVideo(e.target.files?.[0]); e.target.value = ""; }} />
         </footer>
         {cameraOn && state === "idle" && wideUnavailable &&
-          <p className="panel-note">0.5× is unavailable here. Try the ultra-wide lens in your device camera.</p>}
+          <p className="panel-note">
+            {camera.sources.length > 1
+              ? "The browser doesn’t identify a wide zoom for this camera. Try another camera from the list and check the preview."
+              : "For a wider view, record with the ultra-wide lens in your phone’s Camera app, then use Upload video here."}
+          </p>}
       </section>
 
-      <aside className="panel panel-padded form-stack">
-        <h2>Model surfaces</h2>
+      <aside className="scan-sidebar">
+        {previewUrl && (!roomId || existingSize) && <div hidden={Boolean(still)}>
+          <AutomaticRoomScan key={previewUrl} videoUrl={previewUrl} existingSize={existingSize} durationHint={recordedDuration}
+            defaultLens={usingSample || legacySample ? 0.5 : recordedDuration ? camera?.active ?? 1 : 1}
+            sampleSize={usingSample ? sampleVideo.size : undefined} saving={pending}
+            onUse={(capture, dimensions) => void saveModel(capture, dimensions)} />
+        </div>}
+        <section className="panel panel-padded form-stack">
+        <h2>Manual surface capture</h2>
         <p className="measure">{savedCount} of {Object.keys(surfaces).length} surfaces saved</p>
         <label>Surface<select disabled={Boolean(still)} value={selected} onChange={e => setSelected(e.target.value as Surface)}>
           {(Object.keys(surfaces) as Surface[]).map(face => <option key={face} value={face}>{surfaces[face]}{images[face] ? " · saved" : ""}</option>)}
@@ -192,10 +237,10 @@ export default function ScanPage() {
         </div>}
         {roomId && <label>Ceiling height (m)<input type="number" min="1.5" max="8" step="any" value={height}
           onChange={e => setHeight(Number(e.target.value))} /></label>}
-        <button className="btn btn-primary" disabled={pending || savedCount === 0 || Boolean(still)} onClick={() => void buildModel()}>
+        <button className="btn btn-primary" disabled={pending || savedCount === 0 || Boolean(still)} onClick={() => void saveModel({ height_m: height, surfaces: images })}>
           {pending ? "Saving model…" : roomId ? "Update 3D model" : "Continue to room measurements"}
         </button>
-        <small className="panel-note-inline">The video stays on this device. SpaceCraft saves only the surfaces you select.</small>
+        </section>
       </aside>
     </div>
   </div>;

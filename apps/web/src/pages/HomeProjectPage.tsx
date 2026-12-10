@@ -72,7 +72,7 @@ export default function HomeProjectPage() {
           {home.rooms.map(slot => {
             const params = new URLSearchParams({ home: home.id, slot: slot.id, name: slot.name }).toString();
             return <li key={slot.id}>
-              <div><strong>{slot.name}</strong><p>{slot.room_id ? (slot.length_m + " × " + slot.width_m + " m" + (slot.captured ? " · Model has video textures" : "")) : "Ready to set up"}</p></div>
+              <div><strong>{slot.name}</strong><p>{slot.room_id ? (slot.length_m + " × " + slot.width_m + " m" + (slot.captured ? " · Video scan saved" : "")) : "Ready to set up"}</p></div>
               {slot.room_id ? <div className="actions">
                 <Link className="btn btn-secondary btn-sm" to={"/room/" + slot.room_id + "/plan"}>Floor plan</Link>
                 <Link className="btn btn-primary btn-sm" to={"/room/" + slot.room_id + "/3d"}>Open 3D</Link>

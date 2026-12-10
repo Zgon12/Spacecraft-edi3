@@ -9,6 +9,8 @@ venv/
 data/uploads/
 data/jobs/
 *.mp4
+!apps/web/public/assets/spacecraft-furnished-room-sample.mp4
+!apps/web/public/assets/spacecraft-bedroom-sample.mp4
 *.avi
 *.mov
 

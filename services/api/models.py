@@ -30,11 +30,35 @@ class ObstacleIn(BaseModel):
 Surface = Literal["floor", "north", "south", "east", "west"]
 
 
+class CapturedFurnitureIn(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    type: Literal["bed", "wardrobe", "desk", "table", "chair", "shelf", "drawer", "sofa"]
+    width_m: float = Field(gt=0, le=6, allow_inf_nan=False)
+    depth_m: float = Field(gt=0, le=6, allow_inf_nan=False)
+    height_m: float = Field(gt=0, le=4, allow_inf_nan=False)
+    x_m: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    y_m: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    rotation_deg: Literal[0, 90] = 0
+
+    @model_validator(mode="after")
+    def check_position(self):
+        if (self.x_m is None) != (self.y_m is None):
+            raise ValueError("Provide both furniture coordinates")
+        return self
+
+
 class CaptureIn(BaseModel):
     height_m: float = Field(ge=1.5, le=8, allow_inf_nan=False)
     surfaces: dict[Surface, Annotated[str, Field(min_length=20, max_length=350_000)]] = Field(
-        min_length=1, max_length=5
+        default_factory=dict, max_length=5
     )
+    furniture: list[CapturedFurnitureIn] = Field(default_factory=list, max_length=30)
+
+    @model_validator(mode="after")
+    def check_capture(self):
+        if not self.surfaces and not self.furniture:
+            raise ValueError("Provide a detected surface or a furniture item")
+        return self
 
 
 class HomeCreate(BaseModel):
