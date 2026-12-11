@@ -79,7 +79,9 @@ export function describeOpenings(room: OpeningRoom, pieces: OpeningPiece[]): Ope
       });
     }) : [[point(p.w/2,p.d),point(p.w/2,p.d+depth)],
           [point(p.w*.4,p.d+depth*.82),point(p.w/2,p.d+depth),point(p.w*.6,p.d+depth*.82)]];
-    const outline = summarize(p.id,p.name,[...front,point(p.w,p.d+depth),point(0,p.d+depth)],front,pieces,room,motion);
+    const workingDepth = depth + .45;
+    const outline = summarize(p.id,p.name,[...front,point(p.w,p.d+workingDepth),point(0,p.d+workingDepth)],
+      front,pieces,room,motion);
     if (doors.some(d => overlaps(d.bounds,outline.bounds))) outline.blockers.push("Room door swing");
     result.push(outline);
   }

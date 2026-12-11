@@ -891,7 +891,8 @@ export const Room3DCanvas = forwardRef<Room3DCanvasRef, Room3DProps>(
         const [left, right] = floorLine(opening.front);
         const height = furniture.find(item => item.id === opening.id)?.h ?? Math.min(2.1, height_m);
         const front = [left, left.clone().setY(height), right.clone().setY(height), right];
-        const lines = [[points, ...(opening.motion ?? [])].map(floorLine), [front]].flat();
+        const lines = [points, ...(opening.motion ?? [])].map(floorLine);
+        if (cameraPreset !== "topdown") lines.push(front);
         for (const points of lines) {
           const geometry = new THREE.BufferGeometry().setFromPoints(points);
           const line = new THREE.Line(geometry, opening.blockers.length ? blocked : clear);
@@ -906,7 +907,7 @@ export const Room3DCanvas = forwardRef<Room3DCanvasRef, Room3DProps>(
         clear.dispose();
         blocked.dispose();
       };
-    }, [openings, furniture, length_m, width_m, height_m, lightMode, cutaway, envelope]);
+    }, [openings, furniture, length_m, width_m, height_m, lightMode, cutaway, envelope, cameraPreset]);
 
     // ── Update Furniture Models ───────────────────────────────────────
     useEffect(() => {
@@ -984,62 +985,70 @@ function buildFurnitureMeshGroup(item: Furniture3DItem): THREE.Group {
   grp.add(ringMesh);
 
   if (item.type === "bed") {
+    // Keep older wide-first footprints while putting the headboard on a short edge.
+    const bed = new THREE.Group();
+    grp.add(bed);
+    if (w > d) bed.rotation.y = Math.PI / 2;
+    const bedWidth = Math.min(w, d);
+    const bedLength = Math.max(w, d);
     // ── High-Fidelity Modern Bed ──
     const woodMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.4 });
     const whiteFabric = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 });
     const blueDuvet = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.7 });
 
     // Bed frame base
-    const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.22, d), woodMat);
+    const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(bedWidth, 0.22, bedLength), woodMat);
     baseMesh.position.y = 0.11;
     baseMesh.castShadow = true;
     baseMesh.receiveShadow = true;
-    grp.add(baseMesh);
+    bed.add(baseMesh);
 
     // Tapered legs (4)
     const legGeo = new THREE.CylinderGeometry(0.025, 0.015, 0.1);
     const legMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7 });
     [
-      [-w / 2 + 0.08, -d / 2 + 0.08],
-      [w / 2 - 0.08, -d / 2 + 0.08],
-      [-w / 2 + 0.08, d / 2 - 0.08],
-      [w / 2 - 0.08, d / 2 - 0.08],
+      [-bedWidth / 2 + 0.08, -bedLength / 2 + 0.08],
+      [bedWidth / 2 - 0.08, -bedLength / 2 + 0.08],
+      [-bedWidth / 2 + 0.08, bedLength / 2 - 0.08],
+      [bedWidth / 2 - 0.08, bedLength / 2 - 0.08],
     ].forEach(([lx, lz]) => {
       const leg = new THREE.Mesh(legGeo, legMat);
       leg.position.set(lx, 0.05, lz);
-      grp.add(leg);
+      bed.add(leg);
     });
 
     // Padded Headboard
     const headH = 0.95;
-    const headMesh = new THREE.Mesh(new THREE.BoxGeometry(w, headH, 0.1), woodMat);
-    headMesh.position.set(0, headH / 2, d / 2 - 0.05);
+    const headMesh = new THREE.Mesh(new THREE.BoxGeometry(bedWidth, headH, 0.1), woodMat);
+    headMesh.position.set(0, headH / 2, bedLength / 2 - 0.05);
     headMesh.castShadow = true;
-    grp.add(headMesh);
+    bed.add(headMesh);
 
     // Mattress
-    const mattress = new THREE.Mesh(new THREE.BoxGeometry(w - 0.08, 0.24, d - 0.14), whiteFabric);
+    const mattress = new THREE.Mesh(new THREE.BoxGeometry(Math.max(.01, bedWidth - .08), .24,
+      Math.max(.01, bedLength - .14)), whiteFabric);
     mattress.position.set(0, 0.34, -0.04);
     mattress.castShadow = true;
-    grp.add(mattress);
+    bed.add(mattress);
 
     // Folded Duvet Blanket
-    const duvet = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, 0.1, d * 0.65), blueDuvet);
-    duvet.position.set(0, 0.44, -d * 0.15);
+    const duvet = new THREE.Mesh(new THREE.BoxGeometry(Math.max(.01, bedWidth - .06), .1, bedLength * .65), blueDuvet);
+    duvet.position.set(0, 0.44, -bedLength * .15);
     duvet.castShadow = true;
-    grp.add(duvet);
+    bed.add(duvet);
 
     // Twin Pillows
-    const pillowGeo = new THREE.BoxGeometry(w * 0.38, 0.1, 0.36);
+    const pillowGeo = new THREE.BoxGeometry(bedWidth * .38, .1, Math.min(.36, bedLength * .22));
+    const pillowZ = bedLength * .34;
     const pillow1 = new THREE.Mesh(pillowGeo, whiteFabric);
-    pillow1.position.set(-w * 0.22, 0.5, d / 2 - 0.32);
+    pillow1.position.set(-bedWidth * .22, .5, pillowZ);
     pillow1.rotation.x = -0.15;
-    grp.add(pillow1);
+    bed.add(pillow1);
 
     const pillow2 = new THREE.Mesh(pillowGeo, whiteFabric);
-    pillow2.position.set(w * 0.22, 0.5, d / 2 - 0.32);
+    pillow2.position.set(bedWidth * .22, .5, pillowZ);
     pillow2.rotation.x = -0.15;
-    grp.add(pillow2);
+    bed.add(pillow2);
 
   } else if (item.type === "wardrobe") {
     // ── High-Fidelity Modern Wardrobe ──

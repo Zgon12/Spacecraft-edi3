@@ -99,9 +99,9 @@ class SpatialTests(unittest.TestCase):
             (180, (2, .25, 3, 1)), (270, (2.5, 1, 3.25, 2)),
         ):
             self.assertEqual(tuple(access_zone(cabinet, pose("cabinet", angle=angle), .75).values()), expected)
-        positions = [pose("cabinet"), pose("stool", 2.1, 2.1)]
+        positions = [pose("cabinet"), pose("stool", 2.1, 2.5)]
         pieces = [cabinet, item("stool", .4, .4)]
-        model = SpatialModel(room(), pieces)
+        model = SpatialModel(room(), pieces, zone_depths={"wardrobe": 1.2})
         self.assertTrue(model.is_valid(positions))
         self.assertEqual(analyze(model, positions)["destinations"][0]["conflicts"], ["stool"])
         self.assertTrue(analyze(SpatialModel(room(), pieces, zone_depths={"wardrobe": .1}),

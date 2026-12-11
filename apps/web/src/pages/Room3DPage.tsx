@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getGoldenRoomSpec, getRoom, getSurfaceUrl, listFurniture } from "../api";
+import { arrangeRoom, getGoldenRoomSpec, getRoom, getSurfaceUrl, listFurniture } from "../api";
 import type { Furniture, GoldenRoomSpec, Room, Surface } from "../api";
 import { Room3DCanvas } from "../components/Room3DCanvas";
 import type { CameraPreset, Furniture3DItem, LightMode, RenderMode, Room3DCanvasRef } from "../components/Room3DCanvas";
@@ -28,6 +28,8 @@ export default function Room3DPage() {
   const [layout, setLayout] = useState("balanced");
   const [selected, setSelected] = useState<Furniture3DItem | null>(null);
   const [exported, setExported] = useState(false);
+  const [arranging, setArranging] = useState(false);
+  const [arrangeMessage, setArrangeMessage] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -89,6 +91,23 @@ export default function Room3DPage() {
     setExported(true);
   }
 
+  async function arrange() {
+    if (!roomId || arranging) return;
+    setArranging(true);
+    setError("");
+    setArrangeMessage("");
+    try {
+      const result = await arrangeRoom(roomId);
+      setFurniture(await listFurniture(roomId));
+      setSelected(null);
+      setArrangeMessage(result.unplaced ? "Some pieces still need a position." : "Furniture rearranged.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not arrange the furniture.");
+    } finally {
+      setArranging(false);
+    }
+  }
+
   return <div className="page">
     {sample ? <header className="title-block"><Link className="back-link" to="/">All rooms</Link>
       <h1>Sample bedroom</h1><p>Explore different furniture arrangements and see the room from different angles.</p>
@@ -148,9 +167,15 @@ export default function Room3DPage() {
         {unplaced.length > 0 && room && <p className="panel-note">
           Needs placement: {unplaced.map(item => item.name).join(", ")}. <Link to={"/room/" + room.id + "/plan"}>Open floor plan</Link>
         </p>}
+        {room && furniture.length > 0 && <div className="panel-padded">
+          <button className="btn btn-secondary btn-sm" disabled={arranging} onClick={arrange}>
+            {arranging ? "Arranging…" : "Arrange furniture"}
+          </button>
+          {arrangeMessage && <p role="status">{arrangeMessage}</p>}
+        </div>}
         {openings.length > 0 && <div className="panel-padded inspector-detail">
           <h3>Opening clearance</h3>
-          <p>Solid lines mark opening edges. Red outlines show blocked space.</p>
+          <p>Outlines include the swing or pull distance and space to stand. Red shows an obstruction.</p>
           {blockedOpenings.length ? <ul>{blockedOpenings.map(o => <li key={o.id}>{o.label}: {o.blockers.join(", ")}</li>)}</ul>
             : <p role="status">Opening space is clear.</p>}
         </div>}

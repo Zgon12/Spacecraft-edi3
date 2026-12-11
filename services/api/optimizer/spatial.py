@@ -96,7 +96,8 @@ def opening_zone(item, pose):
         depth = max(.30, item["depth_m"])
     else:
         return None
-    return access_zone(item, pose, depth)
+    # Leave room for a person beyond the fully open leaf or drawer.
+    return access_zone(item, pose, depth + .45)
 
 
 def room_door_zone(room, wall, start, end):

@@ -7,6 +7,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
+from optimizer.spatial import SpatialModel, footprint, opening_zone
 
 from tests.test_research_api import app
 
@@ -94,3 +95,44 @@ class HomeCaptureTests(TestCase):
                 self.assertEqual(client.put(room_path + "/capture", json={
                     "height_m": 2.6, "furniture": [bad_pose],
                 }).status_code, 422)
+
+    def test_scanned_bedroom_arranges_headboard_and_storage_clearance(self):
+        pieces = [
+            {"type": "bed", "name": "Bed", "width_m": 2, "depth_m": 1.6, "height_m": .5,
+             "x_m": .2, "y_m": 1.3, "rotation_deg": 0},
+            {"type": "wardrobe", "name": "Wardrobe", "width_m": 1.2, "depth_m": .6, "height_m": 2,
+             "x_m": 3.2, "y_m": 0, "rotation_deg": 0},
+            {"type": "drawer", "name": "Drawer", "width_m": .8, "depth_m": .45, "height_m": .9,
+             "x_m": 3.2, "y_m": .7, "rotation_deg": 0},
+        ]
+        with TemporaryDirectory() as folder, patch("database.DB_PATH", str(Path(folder) / "test.db")):
+            with TestClient(app) as client:
+                created = client.post("/rooms", json={
+                    "length_m": 4.5, "width_m": 4,
+                    "doors": [{"wall": "south", "center_x": 1, "center_y": 0, "width": .9}],
+                    "capture": {"height_m": 2.6, "furniture": pieces},
+                })
+                self.assertEqual(created.status_code, 201, created.text)
+                room = created.json()
+                base_url = f"/rooms/{room['id']}"
+                inventory = base_url + "/furniture"
+
+                def check_layout():
+                    items = client.get(inventory).json()
+                    poses = [{**item, "furniture_id": item["id"]} for item in items]
+                    self.assertTrue(all(p["x_m"] is not None for p in poses))
+                    self.assertTrue(SpatialModel(room, items).is_valid(poses))
+                    bed, wardrobe, drawer = (next(p for p in poses if p["type"] == kind)
+                                             for kind in ("bed", "wardrobe", "drawer"))
+                    box = footprint(bed, bed)
+                    head_gap = (4.5 - box.right, 4 - box.bottom, box.x, box.y)[int(bed["rotation_deg"]) // 90]
+                    self.assertLess(head_gap, .02)
+                    self.assertFalse(opening_zone(wardrobe, wardrobe).overlaps(opening_zone(drawer, drawer)))
+                    return wardrobe, drawer
+
+                wardrobe, drawer = check_layout()
+                client.put(f"{inventory}/{drawer['id']}", json={"x_m": wardrobe["x_m"], "y_m": wardrobe["y_m"]})
+                result = client.post(base_url + "/arrange")
+                self.assertEqual(result.status_code, 200, result.text)
+                self.assertEqual(result.json(), {"placed": 3, "unplaced": 0})
+                check_layout()

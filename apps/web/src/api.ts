@@ -272,6 +272,9 @@ export const applyLayout = (roomId: string, layoutId: string) =>
     { method: "POST" },
   );
 
+export const arrangeRoom = (roomId: string) =>
+  fetchJSON<{ placed: number; unplaced: number }>(`/rooms/${roomId}/arrange`, { method: "POST" });
+
 // ── Scan jobs (Step 1: video upload) ───────────────────────────────
 
 export interface Job {
